@@ -18,7 +18,7 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-11-27T19:45:01Z",
+    "ts": "2026-11-28T16:07:02Z",
     "home_spread": -7,
     "total": 41.5,
     "n_books": 9
@@ -131,9 +131,15 @@
       "home_spread": -7,
       "total": 41.5,
       "n_books": 9
+    },
+    {
+      "ts": "2026-11-28T16:07:02Z",
+      "home_spread": -7,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-11-28T11:49:38Z",
+  "generated_at": "2026-11-29T11:50:52Z",
   "data_through_week": 11,
   "sources": [
     "nflverse_pbp",

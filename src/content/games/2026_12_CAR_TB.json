@@ -18,7 +18,7 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-11-27T19:45:01Z",
+    "ts": "2026-11-28T16:07:02Z",
     "home_spread": -3,
     "total": 43.5,
     "n_books": 9
@@ -131,18 +131,25 @@
       "home_spread": -3,
       "total": 43.5,
       "n_books": 9
+    },
+    {
+      "ts": "2026-11-28T16:07:02Z",
+      "home_spread": -3,
+      "total": 43.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-11-28T11:49:38Z",
+  "generated_at": "2026-11-29T11:50:52Z",
   "data_through_week": 11,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -435,8 +442,82 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Antoine Winfield Jr.",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Benjamin Morrison",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Christian Rozeboom",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Finger"
+        },
+        {
+          "player": "Elijah Simmons",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Jalen McMillan",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Josh Hayes",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "SirVocea Dennis",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Back"
+        }
+      ],
+      "away": [
+        {
+          "player": "Bobby Okereke",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Foot"
+        },
+        {
+          "player": "Feleipe Franks",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Wrist"
+        },
+        {
+          "player": "Jonathon Brooks",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Patrick Jones II",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Thomas Incoom",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Calf"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -453,12 +534,12 @@
         "range": "2026-11-30T20:00:00-05:00/2026-11-30T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 25,
+        "value": 14,
         "source": "nws",
         "sample": null,
         "range": "2026-11-30T20:00:00-05:00/2026-11-30T21:00:00-05:00"
       },
-      "summary": "Chance Showers And Thunderstorms"
+      "summary": "Isolated Rain Showers"
     },
     "story_prompts": [
       {

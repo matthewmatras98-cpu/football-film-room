@@ -18,8 +18,8 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-11-27T19:45:01Z",
-    "home_spread": 6,
+    "ts": "2026-11-28T16:07:02Z",
+    "home_spread": 5.5,
     "total": 41.5,
     "n_books": 9
   },
@@ -131,9 +131,15 @@
       "home_spread": 6,
       "total": 41.5,
       "n_books": 9
+    },
+    {
+      "ts": "2026-11-28T16:07:02Z",
+      "home_spread": 5.5,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-11-28T11:49:38Z",
+  "generated_at": "2026-11-29T11:50:52Z",
   "data_through_week": 11,
   "sources": [
     "nflverse_pbp",
@@ -444,12 +450,6 @@
           "detail": "Knee"
         },
         {
-          "player": "Cam Taylor-Britt",
-          "position": "CB",
-          "status": "Questionable",
-          "detail": "Groin"
-        },
-        {
           "player": "Charvarius Ward",
           "position": "CB",
           "status": "Out",
@@ -482,6 +482,18 @@
       ],
       "away": [
         {
+          "player": "Andru Phillips",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Elijah Campbell",
+          "position": "S",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
           "player": "Shelby Harris",
           "position": "DT",
           "status": "Out",
@@ -492,19 +504,19 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 47,
+        "value": 48,
         "source": "nws",
         "sample": null,
         "range": "2026-11-29T13:00:00-05:00/2026-11-29T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 8,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2026-11-29T13:00:00-05:00/2026-11-29T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 100,
+        "value": 85,
         "source": "nws",
         "sample": null,
         "range": "2026-11-29T13:00:00-05:00/2026-11-29T14:00:00-05:00"
