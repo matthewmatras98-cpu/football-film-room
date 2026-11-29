@@ -127,4 +127,30 @@ describe('card footer', () => {
     expect(rejectedHtml.game).toContain(ledger);
     expect(rejectedHtml.game).not.toContain('stale close');
   });
+
+  it('uses the PICK face on a /picks/ card and keeps the details line', async () => {
+    process.env.BUILD_NOW = beforeKickoff;
+    const pending = base();
+    const pendingHtml = await container.renderToString(ProgramCard, {
+      props: { card, picks: [pending], record: pending, writeups: [] },
+    });
+    expect(pendingHtml).toContain('pick-line">PICK KC -2.5 · Pending');
+    expect(pendingHtml.match(/<p class="pick-grade">([^<]*)<\/p>/)?.[1]).toBe('Line at pick KC -2.5 · Pending');
+
+    const graded = base({ result: 'W', status: 'graded', units_pl: 0.909 });
+    const gradedHtml = await container.renderToString(ProgramCard, {
+      props: { card, picks: [graded], record: graded, writeups: [] },
+    });
+    expect(gradedHtml).toContain('pick-line">PICK KC -2.5 · W');
+    const gradedLine = gradedHtml.match(/<p class="pick-grade">([^<]*)<\/p>/)?.[1] ?? '';
+    expect(gradedLine).toContain('Result W');
+    expect(gradedLine.startsWith('PICK ')).toBe(false);
+
+    const voided = base({ status: 'void', result: null, voided_at: '2099-09-13T16:00:00Z' });
+    const voidHtml = await container.renderToString(ProgramCard, {
+      props: { card, picks: [voided], record: voided, writeups: [] },
+    });
+    expect(voidHtml).toContain('>Void<');
+    expect(voidHtml).not.toContain('pick-line">PICK');
+  });
 });
