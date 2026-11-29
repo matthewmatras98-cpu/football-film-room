@@ -403,11 +403,8 @@ describe('picks page cards', () => {
     const home = await cardHtml([row]);
     const ledger = await ledgerHtml([row]);
     const inner = cardInner(ledger, row.pick_id);
-    const homeFoot = compact(withoutDetails(home)).replace(
-      'PICK DET -3.0 · Pending',
-      'DET -3.0',
-    );
-    expect(compact(withoutDetails(inner))).toBe(homeFoot);
+    expect(compact(withoutDetails(inner))).toBe(compact(withoutDetails(home)));
+    expect(inner).toContain('<span class="badge badge--none pick-line">PICK DET -3.0 · Pending</span>');
     expect(home).toContain('<span class="badge badge--none pick-line">PICK DET -3.0 · Pending</span>');
     expect(inner).toContain('class="pick-grade"');
     expect(inner).toContain('Closed DET -6.5 · Status pending');

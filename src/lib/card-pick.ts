@@ -85,7 +85,7 @@ function kickedOff(kickoff: string | null | undefined, now: Date): boolean {
 }
 
 /**
- * Footer on a home, slate, or matchup card.
+ * Face badge on a home, slate, matchup, or /picks/ card.
  * A real pick is marked `PICK` so the line is not read as a second market line.
  * A W, L, or Push keeps that result. Anything without a final result stays
  * `PICK … · Pending`, including after kickoff. Rejected-late rows keep the ledger
@@ -103,7 +103,7 @@ export function formatCardFooter(row: PickGradeRow, kickoff?: string | null, now
 }
 
 /**
- * One muted line for a /picks/ ledger card.
+ * Details line on a /picks/ card. The face badge uses formatCardFooter instead.
  * Before kickoff, and after kickoff with no captured close, an ungraded pick
  * reads `Line at pick … · Pending`. A W, L, or Push keeps the graded line.
  * `now` defaults to BUILD_NOW, then the build clock.
