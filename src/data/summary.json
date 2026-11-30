@@ -1,14 +1,14 @@
 {
-  "avg_clv": -0.200,
-  "generated_at": "2026-11-27T11:55:58Z",
-  "l": 1,
+  "avg_clv": 0.071,
+  "generated_at": "2026-11-30T12:07:19Z",
+  "l": 2,
   "p": 0,
-  "pct_clv_pos": 0.000,
+  "pct_clv_pos": 0.143,
   "rejected_count": 0,
   "season": 2026,
   "ungraded_count": 0,
-  "units": 2.636,
+  "units": 2.545,
   "void_count": 1,
-  "w": 4,
-  "win_pct": 0.800
+  "w": 5,
+  "win_pct": 0.714
 }
