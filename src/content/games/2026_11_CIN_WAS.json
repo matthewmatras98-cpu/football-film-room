@@ -18,9 +18,9 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-11-21T16:07:01Z",
-    "home_spread": 6,
-    "total": 54,
+    "ts": "2026-11-24T01:00:02Z",
+    "home_spread": 6.5,
+    "total": 54.5,
     "n_books": 9
   },
   "line_history": [
@@ -76,6 +76,60 @@
       "ts": "2026-11-21T16:07:01Z",
       "home_spread": 6,
       "total": 54,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T17:00:01Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T17:45:02Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T20:05:01Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T20:50:01Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T21:10:01Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-23T00:20:01Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-23T01:05:02Z",
+      "home_spread": 6,
+      "total": 55,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-24T00:15:02Z",
+      "home_spread": 6.5,
+      "total": 54.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-24T01:00:02Z",
+      "home_spread": 6.5,
+      "total": 54.5,
       "n_books": 9
     }
   ],

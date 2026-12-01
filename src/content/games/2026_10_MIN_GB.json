@@ -18,9 +18,9 @@
     "n_books": 5
   },
   "line_latest": {
-    "ts": "2026-11-13T01:08:29Z",
-    "home_spread": -3,
-    "total": 42,
+    "ts": "2026-11-15T17:38:48Z",
+    "home_spread": -2.5,
+    "total": 42.5,
     "n_books": 9
   },
   "line_history": [
@@ -46,6 +46,18 @@
       "ts": "2026-11-13T01:08:29Z",
       "home_spread": -3,
       "total": 42,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-15T13:55:03Z",
+      "home_spread": -2.5,
+      "total": 42,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-15T17:38:48Z",
+      "home_spread": -2.5,
+      "total": 42.5,
       "n_books": 9
     }
   ],

@@ -18,8 +18,8 @@
     "n_books": 8
   },
   "line_latest": {
-    "ts": "2026-11-13T01:08:29Z",
-    "home_spread": -3,
+    "ts": "2026-11-15T13:55:03Z",
+    "home_spread": -2.5,
     "total": 51,
     "n_books": 9
   },
@@ -45,6 +45,12 @@
     {
       "ts": "2026-11-13T01:08:29Z",
       "home_spread": -3,
+      "total": 51,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-15T13:55:03Z",
+      "home_spread": -2.5,
       "total": 51,
       "n_books": 9
     }
