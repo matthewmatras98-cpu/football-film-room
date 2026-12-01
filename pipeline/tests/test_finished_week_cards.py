@@ -147,9 +147,13 @@ def test_finished_week_shows_the_close_and_the_open_week_does_not(tmp_path: Path
             _row(upcoming + timedelta(minutes=10), "2099_03_CHI_DET", "total", 55, 9, bounds=True),
         ],
     )
+    games = root / "src" / "content" / "games"
+    seeded = {
+        "2099_02_CHI_DET": _seed_card(games / "2099_02_CHI_DET.json", "2099_02_CHI_DET"),
+        "2099_02_TEN_HOU": _seed_card(games / "2099_02_TEN_HOU.json", "2099_02_TEN_HOU"),
+    }
     written = _cards(root, tmp_path, fixtures)
     assert written.returncode == 0, written.stderr + written.stdout
-    games = root / "src" / "content" / "games"
 
     closed = json.loads((games / "2099_02_CHI_DET.json").read_text(encoding="utf-8"))
     assert closed["line_latest"]["ts"] == format_ts(finished - timedelta(minutes=15))
@@ -168,12 +172,74 @@ def test_finished_week_shows_the_close_and_the_open_week_does_not(tmp_path: Path
     assert thin["line_latest"]["n_books"] == 2
     assert [point["home_spread"] for point in thin["line_history"]] == [-3, -2.5]
     assert format_ts(finished + timedelta(minutes=5)) not in _stamps(thin)
+    for game_id, before in seeded.items():
+        after = json.loads((games / f"{game_id}.json").read_text(encoding="utf-8"))
+        assert _without_lines(after) == _without_lines(before)
 
     upcoming_card = json.loads((games / "2099_03_CHI_DET.json").read_text(encoding="utf-8"))
     assert upcoming_card["line_latest"]["ts"] == format_ts(upcoming + timedelta(minutes=10))
     assert upcoming_card["line_latest"]["home_spread"] == 11
     for name in ("2099_03_KC_DEN.json", "2099_03_MIN_GB.json", "2099_03_TEN_HOU.json"):
         assert (games / name).read_bytes() == (GOLDEN / name).read_bytes()
+
+
+def test_finished_week_patch_leaves_every_non_line_field_unchanged(tmp_path: Path):
+    root, fixtures, before = _seeded_finished_week(tmp_path)
+    original = (root / "src" / "content" / "games" / "2099_02_CHI_DET.json").read_text(encoding="utf-8")
+    written = _cards(root, tmp_path, fixtures, week="2099-02")
+    assert written.returncode == 0, written.stderr + written.stdout
+    path = root / "src" / "content" / "games" / "2099_02_CHI_DET.json"
+    updated = path.read_text(encoding="utf-8")
+    after = json.loads(updated)
+    assert _without_lines(after) == _without_lines(before)
+    assert _mask_lines(updated) == _mask_lines(original)
+    assert after["line_latest"]["home_spread"] == -6.5
+    assert after["line_latest"]["n_books"] == 9
+    assert after["generated_at"] == "2099-09-01T00:00:00Z"
+    assert after["data_through_week"] == 1
+    assert "2099-09-01T00:00:00Z" in updated
+    assert "Keep this forecast" in updated
+
+
+def test_finished_week_patch_keeps_weather_when_the_forecast_would_be_null(tmp_path: Path):
+    """A retractable finished card must not ask NWS again. The stored forecast stays."""
+    root, fixtures, before = _seeded_finished_week(tmp_path)
+    database = tmp_path / "football-weather.duckdb"
+    built = run_cli(
+        [
+            "build-db",
+            "--root",
+            str(root),
+            "--season",
+            "2099",
+            "--out",
+            str(database),
+            "--fixtures",
+            str(fixtures),
+        ]
+    )
+    assert built.returncode == 0, built.stderr
+
+    def boom(*_args, **_kwargs):
+        raise AssertionError("finished-week card asked for a forecast")
+
+    write_cards(root, database, parse_ts(AS_OF), weeks={(2099, 2)}, transport=boom)
+    after = json.loads((root / "src" / "content" / "games" / "2099_02_TEN_HOU.json").read_text(encoding="utf-8"))
+    assert after["sections"]["weather"] == before["sections"]["weather"]
+    assert after["sections"]["weather"]["temp_f"]["value"] == 72
+    assert after["sections"]["weather"]["summary"] == "Keep this forecast"
+    assert after["generated_at"] == before["generated_at"]
+    assert after["data_through_week"] == before["data_through_week"]
+
+
+def test_finished_game_with_no_card_on_disk_is_skipped(tmp_path: Path):
+    root, fixtures = _repo(tmp_path)
+    games = root / "src" / "content" / "games"
+    written = _cards(root, tmp_path, fixtures, week="2099-02")
+    assert written.returncode == 0, written.stderr + written.stdout
+    assert "cards skipped 2099_02_CHI_DET (no card on disk)" in written.stdout
+    assert "cards skipped 4 finished game(s) with no card" in written.stdout
+    assert list(games.glob("*.json")) == []
 
 
 def test_requested_open_week_with_a_score_ends_on_the_close(tmp_path: Path):
@@ -261,6 +327,82 @@ def test_week_flag_rejects_a_week_that_is_not_scheduled(tmp_path: Path):
     missing = _cards(root, tmp_path, fixtures, week="2099-99")
     assert missing.returncode != 0
     assert "2099 wk99" in missing.stderr
+
+
+def _seed_card(path: Path, game_id: str) -> dict:
+    """A committed card whose non-line fields the patch must not touch."""
+    home = game_id.rsplit("_", 1)[-1]
+    away = game_id.split("_")[2]
+    card = {
+        "schema_version": 1,
+        "game_id": game_id,
+        "season": 2099,
+        "week": 2,
+        "kickoff_utc": "2099-09-14T17:00:00Z",
+        "home": home,
+        "away": away,
+        "venue": "Seed Stadium",
+        "roof": "outdoors",
+        "surface": "grass",
+        "home_rest": 7,
+        "away_rest": 14,
+        "line_open": {"ts": "2099-01-01T00:00:00Z", "home_spread": 1, "total": 1, "n_books": 1},
+        "line_latest": {"ts": "2099-01-01T00:00:00Z", "home_spread": 1, "total": 1, "n_books": 1},
+        "line_history": [{"ts": "2099-01-01T00:00:00Z", "home_spread": 1, "total": 1, "n_books": 1}],
+        "generated_at": "2099-09-01T00:00:00Z",
+        "data_through_week": 1,
+        "sources": ["nflverse_schedules"],
+        "injuries_status": "pending",
+        "sections": {
+            "weather": {
+                "mode": "outdoor",
+                "temp_f": {"value": 72, "source": "nws", "sample": None, "range": "keep"},
+                "wind_mph": {"value": 5, "source": "nws", "sample": None, "range": "keep"},
+                "precip_prob_pct": {"value": 10, "source": "nws", "sample": None, "range": "keep"},
+                "summary": "Keep this forecast",
+            }
+        },
+    }
+    path.write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
+    return card
+
+
+def _without_lines(card: dict) -> dict:
+    kept = dict(card)
+    for key in ("line_open", "line_latest", "line_history"):
+        kept.pop(key, None)
+    return kept
+
+
+def _mask_lines(text: str) -> str:
+    from football_pipeline.cards import _mask_line_values
+
+    return _mask_line_values(text)
+
+
+def _seeded_finished_week(tmp_path: Path) -> tuple[Path, Path, dict]:
+    root, fixtures = _repo(tmp_path)
+    finished = kickoff_utc_from_parts("2099-09-14", "13:00")
+    assert finished is not None
+    _write_lines(
+        fixtures / "lines" / "2099_w02.csv",
+        [
+            _row(finished - timedelta(days=2), "2099_02_CHI_DET", "spread", -7, 6),
+            _row(finished - timedelta(days=2), "2099_02_CHI_DET", "total", 44, 6),
+            _row(finished - timedelta(minutes=15), "2099_02_CHI_DET", "spread", -6.5, 9),
+            _row(finished - timedelta(minutes=15), "2099_02_CHI_DET", "total", 41.5, 9),
+            _row(finished - timedelta(minutes=2), "2099_02_CHI_DET", "spread", -1, 9),
+            _row(finished - timedelta(minutes=2), "2099_02_CHI_DET", "total", 50, 9),
+            _row(finished - timedelta(days=1), "2099_02_TEN_HOU", "spread", -3, 9),
+            _row(finished - timedelta(days=1), "2099_02_TEN_HOU", "total", 47, 9),
+            _row(finished - timedelta(minutes=20), "2099_02_TEN_HOU", "spread", -2.5, 2),
+            _row(finished - timedelta(minutes=20), "2099_02_TEN_HOU", "total", 46, 2),
+        ],
+    )
+    games = root / "src" / "content" / "games"
+    chi = _seed_card(games / "2099_02_CHI_DET.json", "2099_02_CHI_DET")
+    _seed_card(games / "2099_02_TEN_HOU.json", "2099_02_TEN_HOU")
+    return root, fixtures, chi
 
 
 def _point(stamp: datetime, spread: float, books: int, total: float = 41.5) -> dict:

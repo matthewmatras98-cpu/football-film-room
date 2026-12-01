@@ -293,16 +293,12 @@ def test_cards_leave_other_weeks_and_ignore_the_dump(tmp_path: Path):
     names = sorted(path.name for path in games.glob("*.json"))
     assert names == [
         "2099_01_KEEP.json",
-        "2099_02_CHI_DET.json",
-        "2099_02_GB_MIN.json",
-        "2099_02_KC_DEN.json",
-        "2099_02_TEN_HOU.json",
         "2099_03_CHI_DET.json",
         "2099_03_KC_DEN.json",
         "2099_03_MIN_GB.json",
         "2099_03_TEN_HOU.json",
     ]
-    assert "injuries 2099 wk02: " in written.stdout
+    assert "cards skipped 4 finished game(s) with no card" in written.stdout
     for path in games.glob("2099_03_*.json"):
         text = path.read_text(encoding="utf-8")
         assert "BOOKSENTINEL" not in text

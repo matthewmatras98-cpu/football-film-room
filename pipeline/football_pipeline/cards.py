@@ -1,11 +1,11 @@
-"""Write one schema-valid card per game in each open week, and in the latest
-fully final week.
+"""Write one schema-valid card per game in each open week, and patch lines
+on the latest fully final week.
 
-Open weeks follow lines_export.select_export_weeks, minus the latest fully
-final week. The card run writes both: the open weeks stay as they are, and
-the finished week is rebuilt from stored lines. generated_at is --as-of.
-The same inputs rewrite the same bytes. Cards for other weeks are left in
-place. This module does not call the Odds API.
+Open weeks are rebuilt in full. A finished week only replaces line_open,
+line_latest, and line_history on a card that is already on disk. Weather,
+stats, generated_at, and every other field stay as committed. A finished
+game with no card is skipped. generated_at on a full rebuild is --as-of.
+The same inputs rewrite the same bytes. This module does not call the Odds API.
 """
 
 from __future__ import annotations
@@ -183,9 +183,11 @@ def write_cards(
             raise PipelineError(f"cards --week is not in the schedule: {listed}")
     targets = [row for row in schedules if (row.game.season, row.game.week) in target_weeks]
     targets.sort(key=lambda row: row.game.game_id)
+    full = [row for row in targets if (row.game.season, row.game.week) in open_weeks]
+    finished = [row for row in targets if (row.game.season, row.game.week) not in open_weeks]
 
     logged: set[tuple[int, int]] = set()
-    for row in targets:
+    for row in full:
         key = (row.game.season, row.game.week)
         if key in logged:
             continue
@@ -197,7 +199,7 @@ def write_cards(
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     generated_at = format_ts(as_of)
-    for row in targets:
+    for row in full:
         through = completed_through(games, row.game.season)
         card = build_card(
             row,
@@ -217,14 +219,35 @@ def write_cards(
         path.write_bytes(dump_card(card))
         written.append(path)
     print(f"cards wrote {len(written)} file(s)")
-    return written
+
+    patched: list[Path] = []
+    skipped = 0
+    for row in finished:
+        path = out_dir / f"{row.game.game_id}.json"
+        if not path.is_file():
+            skipped += 1
+            print(f"cards skipped {row.game.game_id} (no card on disk)")
+            continue
+        changed = patch_finished_card(
+            path,
+            row.game,
+            lines,
+            end_at_close=_ends_at_stored_close(row.game, open_weeks, weeks),
+        )
+        if changed:
+            patched.append(path)
+    print(f"cards patched {len(patched)} finished card(s)")
+    if skipped:
+        print(f"cards skipped {skipped} finished game(s) with no card")
+    return written + patched
 
 
 def select_card_weeks(games: list[Game], as_of: datetime) -> set[tuple[int, int]]:
     """Open weeks plus the latest fully final week.
 
-    lines-export already writes that finished week. The card run rebuilds it
-    from those stored rows. Weeks older than that stay where they are.
+    lines-export already writes that finished week. The card run patches
+    line fields on cards already committed for it. Weeks older than that
+    stay where they are unless --week names them.
     """
     return set(select_export_weeks(games, as_of))
 
@@ -569,6 +592,76 @@ def story_prompts(
     if len(found) != 3:
         raise PipelineError(f"expected 3 story prompts, built {len(found)}")
     return found
+
+
+LINE_FIELD_KEYS = ("line_open", "line_latest", "line_history")
+
+
+def patch_finished_card(path: Path, game: Game, lines: list[dict], *, end_at_close: bool) -> bool:
+    """Replace line fields on a committed card. Leave every other byte in place.
+
+    Returns True when the file changed. A missing file is the caller's problem:
+    write_cards skips it instead of creating one.
+    """
+    original = path.read_text(encoding="utf-8")
+    card = json.loads(original)
+    if game.kickoff_utc is None:
+        raise PipelineError(f"{game.game_id} has no kickoff")
+    history_rows = [item for item in lines if item["game_id"] == game.game_id]
+    line_open, line_latest, line_history = line_fields(history_rows)
+    if end_at_close:
+        line_open, line_latest, line_history = apply_stored_close(line_history, game.kickoff_utc)
+    updates = {
+        "line_open": line_open,
+        "line_latest": line_latest,
+        "line_history": line_history,
+    }
+    if all(card.get(key) == value for key, value in updates.items()):
+        return False
+    updated = original
+    for key in ("line_history", "line_latest", "line_open"):
+        if card.get(key) != updates[key]:
+            updated = _replace_top_level_json(updated, key, updates[key])
+    if _mask_line_values(updated) != _mask_line_values(original):
+        raise PipelineError(f"{game.game_id} line patch changed a non-line field")
+    parsed = json.loads(updated)
+    if any(parsed.get(key) != value for key, value in updates.items()):
+        raise PipelineError(f"{game.game_id} line patch did not apply")
+    history = parsed["line_history"]
+    if history:
+        if parsed["line_open"] != history[0] or parsed["line_latest"] != history[-1]:
+            raise PipelineError(f"{game.game_id} open/latest must match the history ends")
+    elif parsed["line_open"] is not None or parsed["line_latest"] is not None:
+        raise PipelineError(f"{game.game_id} empty history must have null open and latest")
+    path.write_text(updated, encoding="utf-8")
+    return True
+
+
+def _replace_top_level_json(text: str, key: str, value) -> str:
+    """Replace one top-level value. The surrounding file bytes stay put."""
+    marker = f'\n  "{key}": '
+    start = text.find(marker)
+    if start < 0:
+        raise PipelineError(f"card is missing {key}")
+    value_at = start + len(marker)
+    _parsed, value_end = json.JSONDecoder().raw_decode(text, value_at)
+    return text[:value_at] + _embed_json(value) + text[value_end:]
+
+
+def _embed_json(value) -> str:
+    """json.dumps at indent 2, shifted so it sits under a top-level key."""
+    dumped = json.dumps(value, indent=2, ensure_ascii=False)
+    lines = dumped.split("\n")
+    if len(lines) == 1:
+        return dumped
+    return "\n".join([lines[0], *("  " + line for line in lines[1:])])
+
+
+def _mask_line_values(text: str) -> str:
+    masked = text
+    for key in LINE_FIELD_KEYS:
+        masked = _replace_top_level_json(masked, key, None)
+    return masked
 
 
 def dump_card(card: dict) -> bytes:
