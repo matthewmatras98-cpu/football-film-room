@@ -11,7 +11,7 @@ from pathlib import Path
 from football_pipeline.agent_db import build_agent_db
 from football_pipeline.agent_eval import format_report, score_answers
 from football_pipeline.build_db import build_database
-from football_pipeline.cards import write_cards
+from football_pipeline.cards import parse_card_week, write_cards
 from football_pipeline.factcheck import dump_factcheck, factcheck
 from football_pipeline.close import read_snapshot_closes
 from football_pipeline.d1 import D1Client
@@ -255,7 +255,10 @@ def _cards(args: argparse.Namespace) -> int:
         raise PipelineError("cards requires --as-of so generated_at is deterministic")
     as_of = parse_ts(args.as_of)
     root = find_root(args.root)
-    write_cards(root, args.db, as_of, nws_fixtures=args.nws_fixtures)
+    weeks = None
+    if args.weeks:
+        weeks = {parse_card_week(token) for token in args.weeks}
+    write_cards(root, args.db, as_of, nws_fixtures=args.nws_fixtures, weeks=weeks)
     return 0
 
 
@@ -310,7 +313,7 @@ def _parser() -> argparse.ArgumentParser:
     pull = sub.add_parser("pull-snapshots", help="read D1 snapshots into a close table")
     lines = sub.add_parser("lines-export", help="write derived data/lines CSVs")
     build_db = sub.add_parser("build-db", help="load nflverse, lines, and the D1 dump into DuckDB")
-    cards = sub.add_parser("cards", help="write open-week game cards")
+    cards = sub.add_parser("cards", help="write open-week and previous-final-week game cards")
     intake = sub.add_parser("intake", help="append a pick or a void from dispatch inputs")
     agent_db = sub.add_parser("agent-db", help="build the read-only stats database from public inputs")
     agent_eval = sub.add_parser("agent-eval", help="score recorded answers against the agent database")
@@ -367,6 +370,13 @@ def _parser() -> argparse.ArgumentParser:
     )
     cards.add_argument("--db", type=Path, required=True, help="duckdb from build-db")
     cards.add_argument("--as-of", dest="as_of", default=None, help="ISO-8601 timestamp with offset")
+    cards.add_argument(
+        "--week",
+        dest="weeks",
+        action="append",
+        default=None,
+        help="write only this season-week, like 2026-12 (repeatable). Default is the open weeks plus the latest fully final week",
+    )
     cards.add_argument(
         "--nws-fixtures",
         type=Path,

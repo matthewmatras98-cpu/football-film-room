@@ -15,6 +15,7 @@ from football_pipeline.cards import (
     _weather_block,
     completed_through,
     line_fields,
+    select_card_weeks,
     select_open_weeks,
 )
 from football_pipeline.cards import InjuryRow
@@ -80,6 +81,7 @@ def test_open_weeks_skip_the_completed_week():
     far = _game("2099_08_KC_DEN", datetime(2099, 11, 1, 17, 0, tzinfo=UTC), week=8, home="DEN", away="KC")
     as_of = datetime(2099, 9, 18, 16, 0, tzinfo=UTC)
     assert select_open_weeks([final, open_game, far], as_of) == {(2099, 3)}
+    assert select_card_weeks([final, open_game, far], as_of) == {(2099, 2), (2099, 3)}
     assert completed_through([final, open_game], 2099) == 2
     assert completed_through([open_game], 2099) == 0
 
@@ -291,11 +293,16 @@ def test_cards_leave_other_weeks_and_ignore_the_dump(tmp_path: Path):
     names = sorted(path.name for path in games.glob("*.json"))
     assert names == [
         "2099_01_KEEP.json",
+        "2099_02_CHI_DET.json",
+        "2099_02_GB_MIN.json",
+        "2099_02_KC_DEN.json",
+        "2099_02_TEN_HOU.json",
         "2099_03_CHI_DET.json",
         "2099_03_KC_DEN.json",
         "2099_03_MIN_GB.json",
         "2099_03_TEN_HOU.json",
     ]
+    assert "injuries 2099 wk02: " in written.stdout
     for path in games.glob("2099_03_*.json"):
         text = path.read_text(encoding="utf-8")
         assert "BOOKSENTINEL" not in text

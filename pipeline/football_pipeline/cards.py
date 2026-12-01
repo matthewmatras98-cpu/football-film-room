@@ -1,8 +1,11 @@
-"""Write one schema-valid card per game in each open week.
+"""Write one schema-valid card per game in each open week, and in the latest
+fully final week.
 
 Open weeks follow lines_export.select_export_weeks, minus the latest fully
-final week. generated_at is --as-of. The same inputs rewrite the same bytes.
-Cards for other weeks are left in place.
+final week. The card run writes both: the open weeks stay as they are, and
+the finished week is rebuilt from stored lines. generated_at is --as-of.
+The same inputs rewrite the same bytes. Cards for other weeks are left in
+place. This module does not call the Odds API.
 """
 
 from __future__ import annotations
@@ -11,6 +14,7 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import duckdb
@@ -52,6 +56,11 @@ PROMPT_BAN = re.compile(
     r"sportsbook|sportsbooks|bet|cover|units|odds|pick)\b|ftn",
     re.IGNORECASE,
 )
+# Same window and book floor as close.select_close: last pre-kick snapshot
+# whose age is in [5, 75] minutes, and n >= 3. Fewer books is a thin close.
+CLOSE_WINDOW_MIN = Decimal(5)
+CLOSE_WINDOW_MAX = Decimal(75)
+QUALIFYING_BOOKS = 3
 RATE_KEYS = {
     ("epa", "off_sr_season"),
     ("epa", "def_sr_season"),
@@ -144,6 +153,7 @@ def write_cards(
     *,
     nws_fixtures: Path | None = None,
     transport=None,
+    weeks: set[tuple[int, int]] | None = None,
 ) -> list[Path]:
     if as_of.tzinfo is None:
         raise PipelineError("cards --as-of must include a timezone")
@@ -161,9 +171,17 @@ def write_cards(
         connection.close()
 
     games = [row.game for row in schedules]
-    by_id = {row.game.game_id: row for row in schedules}
     open_weeks = select_open_weeks(games, as_of)
-    targets = [row for row in schedules if (row.game.season, row.game.week) in open_weeks]
+    if weeks is None:
+        target_weeks = select_card_weeks(games, as_of)
+    else:
+        target_weeks = set(weeks)
+        known = {(game.season, game.week) for game in games}
+        missing = sorted(target_weeks - known)
+        if missing:
+            listed = ", ".join(f"{season} wk{week:02d}" for season, week in missing)
+            raise PipelineError(f"cards --week is not in the schedule: {listed}")
+    targets = [row for row in schedules if (row.game.season, row.game.week) in target_weeks]
     targets.sort(key=lambda row: row.game.game_id)
 
     logged: set[tuple[int, int]] = set()
@@ -192,6 +210,7 @@ def write_cards(
             generated_at=generated_at,
             nws_fixtures=nws_fixtures,
             transport=transport,
+            end_at_close=_ends_at_stored_close(row.game, open_weeks, weeks),
         )
         _assert_publishable(card)
         path = out_dir / f"{row.game.game_id}.json"
@@ -199,6 +218,15 @@ def write_cards(
         written.append(path)
     print(f"cards wrote {len(written)} file(s)")
     return written
+
+
+def select_card_weeks(games: list[Game], as_of: datetime) -> set[tuple[int, int]]:
+    """Open weeks plus the latest fully final week.
+
+    lines-export already writes that finished week. The card run rebuilds it
+    from those stored rows. Weeks older than that stay where they are.
+    """
+    return set(select_export_weeks(games, as_of))
 
 
 def select_open_weeks(games: list[Game], as_of: datetime) -> set[tuple[int, int]]:
@@ -215,6 +243,36 @@ def select_open_weeks(games: list[Game], as_of: datetime) -> set[tuple[int, int]
     if completed:
         chosen.discard(max(completed))
     return chosen
+
+
+def parse_card_week(token: str) -> tuple[int, int]:
+    """`2026-12` → `(2026, 12)`."""
+    match = re.fullmatch(r"(\d{4})-(\d{1,2})", token.strip())
+    if match is None:
+        raise PipelineError(f"--week must look like 2026-12, got {token!r}")
+    week = int(match.group(2))
+    if week < 1:
+        raise PipelineError(f"--week must look like 2026-12, got {token!r}")
+    return int(match.group(1)), week
+
+
+def _ends_at_stored_close(
+    game: Game,
+    open_weeks: set[tuple[int, int]],
+    requested: set[tuple[int, int]] | None,
+) -> bool:
+    """Finished games outside the open week end on the stored close.
+
+    An open-week game keeps every stored snapshot, including one that already
+    has a final score. Passing --week rebuilds that week as finished: a game
+    with a score ends on the close even when the rest of the week is not final.
+    """
+    if not game.has_final_score:
+        return False
+    key = (game.season, game.week)
+    if key not in open_weeks:
+        return True
+    return requested is not None and key in requested
 
 
 def completed_through(games: list[Game], season: int) -> int:
@@ -246,6 +304,7 @@ def build_card(
     generated_at: str,
     nws_fixtures: Path | None,
     transport,
+    end_at_close: bool = False,
 ) -> dict:
     game = row.game
     if game.kickoff_utc is None:
@@ -254,6 +313,8 @@ def build_card(
     roof = venue.roof_class if venue is not None else "unknown"
     history_rows = [item for item in lines if item["game_id"] == game.game_id]
     line_open, line_latest, line_history = line_fields(history_rows)
+    if end_at_close:
+        line_open, line_latest, line_history = apply_stored_close(line_history, game.kickoff_utc)
     season_ids = _team_game_ids(games, game.season, through)
     sections_epa = {
         "home": _epa_side(plays, game.home_team, game.season, through, season_ids),
@@ -374,6 +435,47 @@ def line_fields(rows: list[dict]) -> tuple[dict | None, dict | None, list[dict]]
     if not points:
         return None, None, []
     return dict(points[0]), dict(points[-1]), points
+
+
+def apply_stored_close(
+    history: list[dict], kickoff: datetime
+) -> tuple[dict | None, dict | None, list[dict]]:
+    """End a finished card on the stored close. Do not invent one.
+
+    Snapshots at or after kickoff are dropped. The close is the last remaining
+    point whose age is in [5, 75] minutes when that point has at least three
+    books. A thin point, or no point in the window, leaves the last pre-kick
+    point in place.
+    """
+    if kickoff.tzinfo is None:
+        raise PipelineError("close kickoff must include a timezone")
+    pre_kick = [point for point in history if parse_ts(point["ts"]) < kickoff]
+    close_at = _qualifying_close_ts(pre_kick, kickoff)
+    if close_at is not None:
+        pre_kick = [point for point in pre_kick if parse_ts(point["ts"]) <= close_at]
+    if not pre_kick:
+        return None, None, []
+    return dict(pre_kick[0]), dict(pre_kick[-1]), pre_kick
+
+
+def _qualifying_close_ts(points: list[dict], kickoff: datetime) -> datetime | None:
+    in_window: list[tuple[datetime, dict]] = []
+    for point in points:
+        stamp = parse_ts(point["ts"])
+        age = _age_minutes(kickoff, stamp)
+        if CLOSE_WINDOW_MIN <= age <= CLOSE_WINDOW_MAX:
+            in_window.append((stamp, point))
+    if not in_window:
+        return None
+    stamp, point = max(in_window, key=lambda item: item[0])
+    if int(point["n_books"]) < QUALIFYING_BOOKS:
+        return None
+    return stamp
+
+
+def _age_minutes(kickoff: datetime, stamp: datetime) -> Decimal:
+    seconds = Decimal(str((kickoff - stamp).total_seconds()))
+    return seconds / Decimal(60)
 
 
 def story_prompts(

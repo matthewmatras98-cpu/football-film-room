@@ -56,6 +56,8 @@ jobs:
           uv run --frozen python -m football_pipeline lines-export --as-of "$as_of" --snapshots ../data/.cache/week.d1dump.csv
           season="$(uv run --frozen python -c 'from nflreadpy.utils_date import get_current_season; print(get_current_season())')"
           uv run --frozen python -m football_pipeline build-db --season "$season" --out ../data/.cache/football.duckdb
+          # Open weeks, plus the latest fully final week, from the lines just
+          # exported. Stored rows only. This step does not call the Odds API.
           uv run --frozen python -m football_pipeline cards --db ../data/.cache/football.duckdb --as-of "$as_of"
 
       - name: Commit grader outputs if they changed

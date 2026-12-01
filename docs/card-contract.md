@@ -40,6 +40,7 @@ A fixed roof, including a fixed canopy, is `dome`. The card never says whether a
 - `line_history` is strictly ascending by `ts`. Equal timestamps are not allowed.
 - `line_open` deep-equals the first point and `line_latest` deep-equals the last point. Both are `null` when the history is empty.
 - `min`, `max`, prices, and book names are never emitted.
+- A finished game outside the open week drops every snapshot at or after kickoff. `line_history` ends at the last pre-kick snapshot whose age is 5 to 75 minutes when that point's `n_books` is at least 3. That point is the stored close, the lower-middle line already in `data/lines`. One or two books, or no snapshot in the window, keeps the last pre-kick point. The generator does not invent a close. There is no separate close field. The page keeps the Latest label. Open-week cards still include every stored snapshot.
 
 The derived file the generator reads is `data/lines/{season}_w{NN}.csv`. `lines-export` writes market `spread` (home spread) and `total`. The reader also accepts `spreads` and `totals`. It requires `snapshot_ts`, `game_id`, `market`, `line`, and `n_books`. A file that still has `min` and `max` is accepted, and those columns are not read.
 

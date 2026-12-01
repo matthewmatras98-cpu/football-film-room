@@ -8,7 +8,7 @@
   "away": "ARI",
   "venue": "GEHA Field at Arrowhead Stadium",
   "roof": "outdoors",
-  "surface": "grass",
+  "surface": null,
   "home_rest": 7,
   "away_rest": 7,
   "line_open": {
@@ -18,8 +18,8 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-11-21T16:07:01Z",
-    "home_spread": -16.5,
+    "ts": "2026-11-22T17:45:02Z",
+    "home_spread": -15.5,
     "total": 40.5,
     "n_books": 9
   },
@@ -71,155 +71,166 @@
       "home_spread": -16.5,
       "total": 40.5,
       "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T17:00:01Z",
+      "home_spread": -15.5,
+      "total": 40.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-11-22T17:45:02Z",
+      "home_spread": -15.5,
+      "total": 40.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-11-22T11:43:59Z",
-  "data_through_week": 10,
+  "generated_at": "2026-12-01T15:44:03Z",
+  "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
     "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
   "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.113654,
+          "value": 0.115064,
           "source": "nflverse_pbp",
-          "sample": 567,
-          "range": "2026 wk1–10"
+          "sample": 689,
+          "range": "2026 wk1–12"
         },
         "off_epa_l4": {
-          "value": 0.105002,
+          "value": 0.145796,
           "source": "nflverse_pbp",
-          "sample": 250,
-          "range": "2026 wk7–10"
+          "sample": 251,
+          "range": "2026 wk9–12"
         },
         "def_epa_season": {
-          "value": -0.06867,
+          "value": -0.078456,
           "source": "nflverse_pbp",
-          "sample": 602,
-          "range": "2026 wk1–10"
+          "sample": 727,
+          "range": "2026 wk1–12"
         },
         "def_epa_l4": {
-          "value": -0.067956,
+          "value": -0.19409,
           "source": "nflverse_pbp",
-          "sample": 265,
-          "range": "2026 wk7–10"
+          "sample": 260,
+          "range": "2026 wk9–12"
         },
         "off_sr_season": {
-          "value": 0.479718,
+          "value": 0.487663,
           "source": "nflverse_pbp",
-          "sample": 567,
-          "range": "2026 wk1–10"
+          "sample": 689,
+          "range": "2026 wk1–12"
         },
         "def_sr_season": {
-          "value": 0.406977,
+          "value": 0.415406,
           "source": "nflverse_pbp",
-          "sample": 602,
-          "range": "2026 wk1–10"
+          "sample": 727,
+          "range": "2026 wk1–12"
         }
       },
       "away": {
         "off_epa_season": {
-          "value": -0.03547,
+          "value": -0.050453,
           "source": "nflverse_pbp",
-          "sample": 664,
-          "range": "2026 wk1–10"
+          "sample": 783,
+          "range": "2026 wk1–12"
         },
         "off_epa_l4": {
-          "value": -0.079406,
+          "value": -0.213145,
           "source": "nflverse_pbp",
-          "sample": 247,
-          "range": "2026 wk7–10"
+          "sample": 207,
+          "range": "2026 wk9–12"
         },
         "def_epa_season": {
-          "value": 0.099147,
+          "value": 0.107473,
           "source": "nflverse_pbp",
-          "sample": 638,
-          "range": "2026 wk1–10"
+          "sample": 764,
+          "range": "2026 wk1–12"
         },
         "def_epa_l4": {
-          "value": 0.110191,
+          "value": 0.145122,
           "source": "nflverse_pbp",
-          "sample": 269,
-          "range": "2026 wk7–10"
+          "sample": 263,
+          "range": "2026 wk9–12"
         },
         "off_sr_season": {
-          "value": 0.439759,
+          "value": 0.440613,
           "source": "nflverse_pbp",
-          "sample": 664,
-          "range": "2026 wk1–10"
+          "sample": 783,
+          "range": "2026 wk1–12"
         },
         "def_sr_season": {
-          "value": 0.449843,
+          "value": 0.458115,
           "source": "nflverse_pbp",
-          "sample": 638,
-          "range": "2026 wk1–10"
+          "sample": 764,
+          "range": "2026 wk1–12"
         }
       }
     },
     "pass_rate_pace": {
       "home": {
         "neutral_ed_pass_rate": {
-          "value": 0.567568,
+          "value": 0.553055,
           "source": "nflverse_pbp",
-          "sample": 259,
-          "range": "2026 wk1–10"
+          "sample": 311,
+          "range": "2026 wk1–12"
         },
         "pace_sec_per_play": {
-          "value": 40.163934,
+          "value": 39.959276,
           "source": "nflverse_pbp",
-          "sample": 183,
-          "range": "2026 wk1–10"
+          "sample": 221,
+          "range": "2026 wk1–12"
         }
       },
       "away": {
         "neutral_ed_pass_rate": {
-          "value": 0.513109,
+          "value": 0.487013,
           "source": "nflverse_pbp",
-          "sample": 267,
-          "range": "2026 wk1–10"
+          "sample": 308,
+          "range": "2026 wk1–12"
         },
         "pace_sec_per_play": {
-          "value": 39.353591,
+          "value": 41.21256,
           "source": "nflverse_pbp",
-          "sample": 181,
-          "range": "2026 wk1–10"
+          "sample": 207,
+          "range": "2026 wk1–12"
         }
       }
     },
     "explosives": {
       "home": {
         "explosive_rate_for": {
-          "value": 0.109541,
+          "value": 0.104651,
           "source": "nflverse_pbp",
-          "sample": 566,
-          "range": "2026 wk1–10"
+          "sample": 688,
+          "range": "2026 wk1–12"
         },
         "explosive_rate_allowed": {
-          "value": 0.071547,
+          "value": 0.064738,
           "source": "nflverse_pbp",
-          "sample": 601,
-          "range": "2026 wk1–10"
+          "sample": 726,
+          "range": "2026 wk1–12"
         }
       },
       "away": {
         "explosive_rate_for": {
-          "value": 0.052711,
+          "value": 0.05364,
           "source": "nflverse_pbp",
-          "sample": 664,
-          "range": "2026 wk1–10"
+          "sample": 783,
+          "range": "2026 wk1–12"
         },
         "explosive_rate_allowed": {
-          "value": 0.089623,
+          "value": 0.082677,
           "source": "nflverse_pbp",
-          "sample": 636,
-          "range": "2026 wk1–10"
+          "sample": 762,
+          "range": "2026 wk1–12"
         }
       }
     },
@@ -227,151 +238,151 @@
       "home": {
         "player": "P.Mahomes",
         "epa_per_db": {
-          "value": 0.154358,
+          "value": 0.172505,
           "source": "nflverse_pbp",
-          "sample": 311,
-          "range": "2026 wk1–10"
+          "sample": 380,
+          "range": "2026 wk1–12"
         },
         "cpoe": {
-          "value": 1.911001,
+          "value": 1.720579,
           "source": "nflverse_pbp",
-          "sample": 279,
-          "range": "2026 wk1–10"
+          "sample": 343,
+          "range": "2026 wk1–12"
         },
         "time_to_throw": {
-          "value": 2.729483,
+          "value": 2.72455,
           "source": "ngs_via_nflverse",
-          "sample": 298,
-          "range": "2026 wk1–10"
+          "sample": 366,
+          "range": "2026 wk1–12"
         }
       },
       "away": {
-        "player": "C.Beck",
+        "player": "J.Johnson",
         "epa_per_db": {
-          "value": -0.600695,
+          "value": -0.300566,
           "source": "nflverse_pbp",
-          "sample": 23,
-          "range": "2026 wk1–10"
+          "sample": 50,
+          "range": "2026 wk1–12"
         },
         "cpoe": {
-          "value": -9.375471,
+          "value": -14.987684,
           "source": "nflverse_pbp",
-          "sample": 18,
-          "range": "2026 wk1–10"
+          "sample": 47,
+          "range": "2026 wk1–12"
         },
         "time_to_throw": {
-          "value": 2.875667,
+          "value": 2.53117,
           "source": "ngs_via_nflverse",
-          "sample": 18,
-          "range": "2026 wk1–10"
+          "sample": 47,
+          "range": "2026 wk1–12"
         }
       }
     },
     "sacks": {
       "home": {
         "sack_rate_for": {
-          "value": 0.048159,
+          "value": 0.053012,
           "source": "nflverse_pbp",
-          "sample": 353,
-          "range": "2026 wk1–10"
+          "sample": 415,
+          "range": "2026 wk1–12"
         },
         "sack_rate_allowed": {
-          "value": 0.036585,
+          "value": 0.035088,
           "source": "nflverse_pbp",
-          "sample": 328,
-          "range": "2026 wk1–10"
+          "sample": 399,
+          "range": "2026 wk1–12"
         }
       },
       "away": {
         "sack_rate_for": {
-          "value": 0.065625,
+          "value": 0.058228,
           "source": "nflverse_pbp",
-          "sample": 320,
-          "range": "2026 wk1–10"
+          "sample": 395,
+          "range": "2026 wk1–12"
         },
         "sack_rate_allowed": {
-          "value": 0.068293,
+          "value": 0.067368,
           "source": "nflverse_pbp",
-          "sample": 410,
-          "range": "2026 wk1–10"
+          "sample": 475,
+          "range": "2026 wk1–12"
         }
       }
     },
     "red_zone_downs": {
       "home": {
         "rz_td_rate_for": {
-          "value": 0.55,
+          "value": 0.530612,
           "source": "nflverse_pbp",
-          "sample": 40,
-          "range": "2026 wk1–10"
+          "sample": 49,
+          "range": "2026 wk1–12"
         },
         "rz_td_rate_allowed": {
-          "value": 0.3,
+          "value": 0.323529,
           "source": "nflverse_pbp",
-          "sample": 30,
-          "range": "2026 wk1–10"
+          "sample": 34,
+          "range": "2026 wk1–12"
         },
         "third_down_rate_for": {
-          "value": 0.40367,
+          "value": 0.398496,
           "source": "nflverse_pbp",
-          "sample": 109,
-          "range": "2026 wk1–10"
+          "sample": 133,
+          "range": "2026 wk1–12"
         },
         "third_down_rate_allowed": {
-          "value": 0.36,
+          "value": 0.383117,
           "source": "nflverse_pbp",
-          "sample": 125,
-          "range": "2026 wk1–10"
+          "sample": 154,
+          "range": "2026 wk1–12"
         },
         "fourth_down_rate_for": {
-          "value": 0.533333,
+          "value": 0.588235,
           "source": "nflverse_pbp",
-          "sample": 15,
-          "range": "2026 wk1–10"
+          "sample": 17,
+          "range": "2026 wk1–12"
         },
         "fourth_down_rate_allowed": {
-          "value": 0.368421,
+          "value": 0.363636,
           "source": "nflverse_pbp",
-          "sample": 19,
-          "range": "2026 wk1–10"
+          "sample": 22,
+          "range": "2026 wk1–12"
         }
       },
       "away": {
         "rz_td_rate_for": {
-          "value": 0.432432,
+          "value": 0.463415,
           "source": "nflverse_pbp",
-          "sample": 37,
-          "range": "2026 wk1–10"
+          "sample": 41,
+          "range": "2026 wk1–12"
         },
         "rz_td_rate_allowed": {
-          "value": 0.531915,
+          "value": 0.517241,
           "source": "nflverse_pbp",
-          "sample": 47,
-          "range": "2026 wk1–10"
+          "sample": 58,
+          "range": "2026 wk1–12"
         },
         "third_down_rate_for": {
-          "value": 0.363636,
+          "value": 0.372781,
           "source": "nflverse_pbp",
-          "sample": 143,
-          "range": "2026 wk1–10"
+          "sample": 169,
+          "range": "2026 wk1–12"
         },
         "third_down_rate_allowed": {
-          "value": 0.425,
+          "value": 0.436242,
           "source": "nflverse_pbp",
-          "sample": 120,
-          "range": "2026 wk1–10"
+          "sample": 149,
+          "range": "2026 wk1–12"
         },
         "fourth_down_rate_for": {
-          "value": 0.5625,
+          "value": 0.5,
           "source": "nflverse_pbp",
-          "sample": 16,
-          "range": "2026 wk1–10"
+          "sample": 18,
+          "range": "2026 wk1–12"
         },
         "fourth_down_rate_allowed": {
-          "value": 0.466667,
+          "value": 0.5,
           "source": "nflverse_pbp",
-          "sample": 15,
-          "range": "2026 wk1–10"
+          "sample": 16,
+          "range": "2026 wk1–12"
         }
       }
     },
@@ -432,37 +443,37 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 48,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-11-22T12:00:00-06:00/2026-11-22T13:00:00-06:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 15,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-11-22T12:00:00-06:00/2026-11-22T13:00:00-06:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-11-22T12:00:00-06:00/2026-11-22T13:00:00-06:00"
+        "range": null
       },
-      "summary": "Mostly Sunny"
+      "summary": null
     },
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "ARI is -0.03547 and KC is 0.113654 over 2026 wk1–10."
+        "body": "ARI is -0.050453 and KC is 0.115064 over 2026 wk1–12."
       },
       {
         "title": "Neutral early-down pass rate",
-        "body": "ARI is 0.513109 and KC is 0.567568."
+        "body": "ARI is 0.487013 and KC is 0.553055."
       },
       {
         "title": "Sack rate for",
-        "body": "ARI defense is 0.065625 and KC defense is 0.048159 per opponent dropback."
+        "body": "ARI defense is 0.058228 and KC defense is 0.053012 per opponent dropback."
       }
     ]
   }

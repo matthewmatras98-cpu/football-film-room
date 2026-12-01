@@ -26,7 +26,7 @@ if (!outdoor) {
 
 describe('generated cards', () => {
   it('parses every golden and matches the file name to game_id', () => {
-    expect(goldens.length).toBe(4);
+    expect(goldens.length).toBe(8);
     for (const file of goldens) {
       const parsed = gameCardSchema.safeParse(file.data);
       expect(parsed.success, file.name).toBe(true);
