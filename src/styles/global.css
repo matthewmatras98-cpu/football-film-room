@@ -1154,6 +1154,14 @@ tbody.is-rejected .record {
   font-weight: 600;
 }
 
+.line-time {
+  white-space: nowrap;
+}
+
+.line-snapshot--latest {
+  margin-top: var(--space-24);
+}
+
 /* Phone-only identity. Hidden above 480px so the desktop card is unchanged. */
 .card-compact {
   display: none;

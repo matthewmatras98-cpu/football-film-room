@@ -244,14 +244,14 @@ const injurySides = [
     {
       lineSnapshots.map(({ label, point }) =>
         point ? (
-          <div>
+          <div class:list={['line-snapshot', { 'line-snapshot--latest': label === 'Latest' }]}>
             <h3>{label}</h3>
             <p>
               {formatSpreadTeam(home, point.home_spread)}. Total {formatTotalLine(point.total)}.
             </p>
             <p>
               Lower-middle of {point.n_books} books.{' '}
-              <time datetime={point.ts}>{formatMst(point.ts)}</time>
+              <time class="line-time" datetime={point.ts}>{formatMst(point.ts)}</time>
             </p>
           </div>
         ) : (

@@ -111,7 +111,7 @@ function unitsClass(result: PickView['result']): string | undefined {
               <td class="pick-detail" colspan="7">
                 {pick.note ? <p class="record pick-note">{pick.note}</p> : null}
                 <p class="pick-times">
-                  Market {pick.market}. Final {formatFinal(pick.game_id, pick.final_away, pick.final_home)}. CLV{' '}
+                  Market {pick.market}. {formatFinal(pick.game_id, pick.final_away, pick.final_home)}. CLV{' '}
                   {formatClv(pick.clv_pts)}. <StatusBadge status={pick.status} />
                 </p>
                 <p class="meta pick-times">
