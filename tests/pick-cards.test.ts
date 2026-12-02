@@ -328,6 +328,8 @@ describe('picks ledger', () => {
       },
     });
     const outside = withoutDetails(html);
+    expect(html).toContain('Market spread.');
+    expect(html).not.toContain('Final ');
     expect(html).toContain('Cover the number');
     expect(html).toContain('class="pick-writeup"');
     expect(html).toContain('<span class="visually-hidden"> for NE at DET</span>');
