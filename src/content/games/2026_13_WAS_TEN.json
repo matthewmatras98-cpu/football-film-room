@@ -133,7 +133,7 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-01T15:18:17Z",
+  "generated_at": "2026-12-03T13:21:08Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
@@ -245,7 +245,7 @@
           "range": "2026 wk1–12"
         },
         "pace_sec_per_play": {
-          "value": 38.110599,
+          "value": 38.105991,
           "source": "nflverse_pbp",
           "sample": 217,
           "range": "2026 wk1–12"
@@ -441,24 +441,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 65,
+        "value": 69,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
       },
       "wind_mph": {
-        "value": 15,
+        "value": 20,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 85,
+        "value": 96,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
       },
-      "summary": "Rain Showers"
+      "summary": "Showers And Thunderstorms"
     },
     "story_prompts": [
       {

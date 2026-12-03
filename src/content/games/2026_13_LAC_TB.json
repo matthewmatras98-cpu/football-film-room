@@ -133,7 +133,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-01T15:18:17Z",
+  "generated_at": "2026-12-03T13:21:08Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
@@ -441,24 +441,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 80,
+        "value": 82,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 7,
+        "value": 8,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 2,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
-      "summary": "Mostly Sunny"
+      "summary": "Sunny"
     },
     "story_prompts": [
       {

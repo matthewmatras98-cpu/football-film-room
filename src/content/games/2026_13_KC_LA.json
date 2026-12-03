@@ -151,15 +151,16 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-01T15:18:17Z",
+  "generated_at": "2026-12-03T13:21:08Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -452,8 +453,52 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Coleman Shelton",
+          "position": "C",
+          "status": "Out",
+          "detail": "Hamstring"
+        }
+      ],
+      "away": [
+        {
+          "player": "Jalen Royals",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Jaylon Moore",
+          "position": "T",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Joshua Ezeudu",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Omarr Norman-Lott",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Not injury related - personal matter"
+        },
+        {
+          "player": "Peter Woods",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Trey Smith",
+          "position": "G",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",
