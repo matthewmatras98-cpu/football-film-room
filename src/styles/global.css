@@ -1154,7 +1154,10 @@ tbody.is-rejected .record {
   font-weight: 600;
 }
 
-.line-time {
+.line-time,
+.pick-times time,
+.card-sources time {
+  display: inline-block;
   white-space: nowrap;
 }
 
