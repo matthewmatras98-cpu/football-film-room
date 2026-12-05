@@ -133,16 +133,17 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -435,25 +436,93 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Alijah Vera-Tucker",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Carlton Davis III",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Charles Woods",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Christian Barmore",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Christian Elliss",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Drake Maye",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Fibula"
+        },
+        {
+          "player": "Jared Wilson",
+          "position": "C",
+          "status": "Questionable",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Romeo Doubs",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Will Campbell",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Ankle"
+        }
+      ],
+      "away": [
+        {
+          "player": "Christian Benford",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "T.J. Sanders",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 44,
+        "value": 42,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T16:00:00-05:00/2026-12-06T17:00:00-05:00"
       },
       "wind_mph": {
-        "value": 3,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T16:00:00-05:00/2026-12-06T17:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 3,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T16:00:00-05:00/2026-12-06T17:00:00-05:00"

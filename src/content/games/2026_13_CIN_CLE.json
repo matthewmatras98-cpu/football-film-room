@@ -133,16 +133,17 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -435,30 +436,74 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Denzel Boston",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Derek Barnett",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Harold Fannin Jr.",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Malachi Corley",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Quadricep"
+        }
+      ],
+      "away": [
+        {
+          "player": "Demetrius Knight Jr.",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Joe Burrow",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Tee Higgins",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 56,
+        "value": 60,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 8,
+        "value": 14,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 78,
+        "value": 21,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
-      "summary": "Light Rain"
+      "summary": "Slight Chance Light Rain"
     },
     "story_prompts": [
       {

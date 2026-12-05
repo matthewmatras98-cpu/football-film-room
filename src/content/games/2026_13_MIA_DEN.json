@@ -115,16 +115,17 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -417,30 +418,86 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Caleb Lohner",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Foot"
+        },
+        {
+          "player": "RJ Harvey",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Aaron Brewer",
+          "position": "C",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Austin Jackson",
+          "position": "T",
+          "status": "Out",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Bradley Pinion",
+          "position": "P",
+          "status": "Out",
+          "detail": "Groin"
+        },
+        {
+          "player": "Jared Wayne",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Julius Brents",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Willie Gay Jr.",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Zayne Anderson",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Neck"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 35,
+        "value": 33,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T14:00:00-07:00/2026-12-06T15:00:00-07:00"
       },
       "wind_mph": {
-        "value": 3,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T14:00:00-07:00/2026-12-06T15:00:00-07:00"
       },
       "precip_prob_pct": {
-        "value": 34,
+        "value": 54,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T14:00:00-07:00/2026-12-06T15:00:00-07:00"
       },
-      "summary": "Chance Snow Showers"
+      "summary": "Chance Light Snow"
     },
     "story_prompts": [
       {

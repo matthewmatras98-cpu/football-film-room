@@ -133,15 +133,16 @@
       "n_books": 5
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -434,8 +435,64 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Blake Cashman",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Back"
+        },
+        {
+          "player": "Christian Darrisaw",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Isaiah Rodgers",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Thigh"
+        },
+        {
+          "player": "Jordan Addison",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Thumb"
+        },
+        {
+          "player": "Myles Price",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Groin"
+        }
+      ],
+      "away": [
+        {
+          "player": "Bobby Okereke",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Feleipe Franks",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Wrist"
+        },
+        {
+          "player": "Monroe Freeling",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Rasheed Walker",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Groin"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",

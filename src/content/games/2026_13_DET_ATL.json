@@ -109,16 +109,17 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -411,13 +412,105 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Billy Bowman Jr.",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Cameron Thomas",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "DeMarcco Hellams",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Divine Deablo",
+          "position": "LB",
+          "status": "Doubtful",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Jahan Dotson",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Matthew Bergeron",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Michael Penix Jr.",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Zachariah Branch",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        }
+      ],
+      "away": [
+        {
+          "player": "Brian Branch",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "DJ Wonnum",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Derrick Moore",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Ennis Rakestraw Jr.",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Isiah Pacheco",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Malcolm Rodriguez",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Tate Ratledge",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        }
+      ]
     },
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 68,
+        "value": 71,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
@@ -429,12 +522,12 @@
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 88,
+        "value": 32,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
-      "summary": "Showers And Thunderstorms"
+      "summary": "Chance Showers And Thunderstorms"
     },
     "story_prompts": [
       {

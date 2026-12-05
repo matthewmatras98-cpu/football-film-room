@@ -115,16 +115,17 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -417,25 +418,99 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Brandin Echols",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Gennings Dunker",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jack Sawyer",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Michael Pittman",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Pat Freiermuth",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Illness"
+        }
+      ],
+      "away": [
+        {
+          "player": "Danielle Hunter",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Jacob Hummel",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Abdomen"
+        },
+        {
+          "player": "Jake Hansen",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Back"
+        },
+        {
+          "player": "Kayshon Boutte",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Hip"
+        },
+        {
+          "player": "Marvin Harrison Jr.",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Nikko Remigio",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Tank Dell",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 55,
+        "value": 58,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T20:00:00-05:00/2026-12-06T21:00:00-05:00"
       },
       "wind_mph": {
-        "value": 14,
+        "value": 16,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T20:00:00-05:00/2026-12-06T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 99,
+        "value": 100,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T20:00:00-05:00/2026-12-06T21:00:00-05:00"

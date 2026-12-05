@@ -133,15 +133,16 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -434,8 +435,88 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Martin Emerson",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Shin"
+        },
+        {
+          "player": "Quincy Riley",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Tyler Shough",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Christian Watson",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Javon Bullard",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Jonathan Ford",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Calf"
+        },
+        {
+          "player": "Jonnu Smith",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Glute"
+        },
+        {
+          "player": "Josh Jacobs",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Finger"
+        },
+        {
+          "player": "Keisean Nixon",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Kevin Zeitler",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Lukas Van Ness",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Toe"
+        },
+        {
+          "player": "Matthew Golden",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Zaire Franklin",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Shin"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",

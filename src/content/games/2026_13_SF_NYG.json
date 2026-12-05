@@ -115,16 +115,17 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -417,30 +418,110 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Abdul Carter",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Cam Skattebo",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Calf"
+        },
+        {
+          "player": "Deonte Banks",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Francis Mauigoa",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Korie Black",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Malik Nabers",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Heel"
+        },
+        {
+          "player": "Tavierre Thomas",
+          "position": "S",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Tyrone Tracy Jr.",
+          "position": "RB",
+          "status": "Doubtful",
+          "detail": "Hamstring"
+        }
+      ],
+      "away": [
+        {
+          "player": "DeForest Buckner",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Stinger"
+        },
+        {
+          "player": "Deebo Samuel Sr.",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Dominick Puni",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Mac Jones",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Mike Evans",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Achilles"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 54,
+        "value": 48,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 7,
+        "value": 8,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 11,
+        "value": 1,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
-      "summary": "Mostly Cloudy"
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {

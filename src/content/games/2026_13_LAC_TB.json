@@ -133,16 +133,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -435,8 +436,94 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Antoine Winfield Jr.",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Jalen McMillan",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Josh Hayes",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Brenen Thompson",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Bud Dupree",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Illness"
+        },
+        {
+          "player": "Daiyan Henley",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "David Njoku",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Derius Davis",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Justin Herbert",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Kimani Vidal",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Logan Taylor",
+          "position": "G",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Tarheeb Still",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Travis Burke",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Tre Harris",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Back"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -447,7 +534,7 @@
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 8,
+        "value": 7,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"

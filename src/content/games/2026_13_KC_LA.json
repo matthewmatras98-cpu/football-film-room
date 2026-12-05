@@ -8,7 +8,7 @@
   "away": "KC",
   "venue": "SoFi Stadium",
   "roof": "dome",
-  "surface": "matrixturf",
+  "surface": null,
   "home_rest": 8,
   "away_rest": 7,
   "line_open": {
@@ -151,7 +151,7 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",

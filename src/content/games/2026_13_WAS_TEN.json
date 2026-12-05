@@ -133,16 +133,17 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -435,13 +436,105 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Alontae Taylor",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Carnell Tate",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Chandler Zavala",
+          "position": "G",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Chimere Dike",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Dan Moore Jr.",
+          "position": "T",
+          "status": "Out",
+          "detail": "Biceps"
+        },
+        {
+          "player": "Fernando Carmona",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Jackson Slater",
+          "position": "G",
+          "status": "Out",
+          "detail": "Foot"
+        },
+        {
+          "player": "John Franklin-Myers",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Terrell Burgess",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Ale Kaho",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Amik Robertson",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Antonio Williams",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dyami Brown",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Calf"
+        },
+        {
+          "player": "Lucas Patrick",
+          "position": "C",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Luke McCaffrey",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Neck"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 69,
+        "value": 70,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
@@ -453,7 +546,7 @@
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 96,
+        "value": 93,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"

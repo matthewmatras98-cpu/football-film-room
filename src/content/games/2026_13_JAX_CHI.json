@@ -109,16 +109,17 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-03T13:21:08Z",
+  "generated_at": "2026-12-05T11:52:58Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -411,8 +412,88 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Colston Loveland",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Darnell Wright",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Calf"
+        },
+        {
+          "player": "Hayden Large",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Abdomen"
+        },
+        {
+          "player": "Kyler Gordon",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Bhayshul Tuten",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Brenton Strange",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Caleb Ransaw",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Jarrian Jones",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Kaevon Merriweather",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Parker Washington",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Patrick Mekari",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Walker Little",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Wyatt Milum",
+          "position": "G",
+          "status": "Out",
+          "detail": "Concussion"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -423,13 +504,13 @@
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
       },
       "wind_mph": {
-        "value": 15,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 96,
+        "value": 99,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T12:00:00-06:00/2026-12-06T13:00:00-06:00"
