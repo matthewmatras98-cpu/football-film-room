@@ -121,16 +121,17 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-05T11:52:58Z",
+  "generated_at": "2026-12-06T11:50:32Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -423,8 +424,76 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Abraham Lucas",
+          "position": "T",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Anthony Bradford",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jadarian Price",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jarran Reed",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Toe"
+        }
+      ],
+      "away": [
+        {
+          "player": "Jake Ferguson",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jonathan Mingo",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "KaVontae Turpin",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Toe"
+        },
+        {
+          "player": "LT Overton",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Malachi Lawrence",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "TJ Bass",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Tyler Booker",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -435,13 +504,13 @@
         "range": "2026-12-07T17:00:00-08:00/2026-12-07T18:00:00-08:00"
       },
       "wind_mph": {
-        "value": 8,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2026-12-07T17:00:00-08:00/2026-12-07T18:00:00-08:00"
       },
       "precip_prob_pct": {
-        "value": 25,
+        "value": 36,
         "source": "nws",
         "sample": null,
         "range": "2026-12-07T17:00:00-08:00/2026-12-07T18:00:00-08:00"

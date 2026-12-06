@@ -133,7 +133,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-05T11:52:58Z",
+  "generated_at": "2026-12-06T11:50:32Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
@@ -540,7 +540,7 @@
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": 1,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"

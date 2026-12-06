@@ -133,7 +133,7 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-05T11:52:58Z",
+  "generated_at": "2026-12-06T11:50:32Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
@@ -450,12 +450,6 @@
           "detail": "Hamstring"
         },
         {
-          "player": "Harold Fannin Jr.",
-          "position": "TE",
-          "status": "Questionable",
-          "detail": "Concussion"
-        },
-        {
           "player": "Malachi Corley",
           "position": "WR",
           "status": "Out",
@@ -466,7 +460,7 @@
         {
           "player": "Demetrius Knight Jr.",
           "position": "LB",
-          "status": "Questionable",
+          "status": "Out",
           "detail": "Knee"
         },
         {
@@ -486,24 +480,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 60,
+        "value": 61,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 14,
+        "value": 13,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 21,
+        "value": 64,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T13:00:00-05:00/2026-12-06T14:00:00-05:00"
       },
-      "summary": "Slight Chance Light Rain"
+      "summary": "Light Rain Likely"
     },
     "story_prompts": [
       {

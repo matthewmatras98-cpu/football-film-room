@@ -115,7 +115,7 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-05T11:52:58Z",
+  "generated_at": "2026-12-06T11:50:32Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
@@ -426,12 +426,6 @@
           "detail": "Quadricep"
         },
         {
-          "player": "Gennings Dunker",
-          "position": "G",
-          "status": "Questionable",
-          "detail": "Knee"
-        },
-        {
           "player": "Jack Sawyer",
           "position": "LB",
           "status": "Out",
@@ -498,7 +492,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 58,
+        "value": 60,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T20:00:00-05:00/2026-12-06T21:00:00-05:00"
@@ -510,12 +504,12 @@
         "range": "2026-12-06T20:00:00-05:00/2026-12-06T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 100,
+        "value": 82,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T20:00:00-05:00/2026-12-06T21:00:00-05:00"
       },
-      "summary": "Light Rain"
+      "summary": "Rain Showers"
     },
     "story_prompts": [
       {

@@ -121,7 +121,7 @@
       "n_books": 8
     }
   ],
-  "generated_at": "2026-12-05T11:52:58Z",
+  "generated_at": "2026-12-06T11:50:32Z",
   "data_through_week": 12,
   "sources": [
     "nflverse_pbp",
@@ -510,13 +510,13 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 60,
+        "value": 61,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T14:00:00-07:00/2026-12-06T15:00:00-07:00"
       },
       "wind_mph": {
-        "value": 0,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-06T14:00:00-07:00/2026-12-06T15:00:00-07:00"
