@@ -8,6 +8,7 @@ Inserts are batched so a statement stays under D1's 100 bound parameters.
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -32,6 +33,10 @@ SNAPSHOT_COLUMNS: tuple[str, ...] = (
     "last_update",
     "shot_kind",
 )
+
+
+# A shots row whose status starts with this is an in-flight claim, not a shot.
+CLAIM_PREFIX = "claim:"
 
 
 @dataclass(frozen=True)
@@ -125,6 +130,45 @@ class D1Client:
         )
         return [_shot(row) for row in rows]
 
+    def claim_shot(
+        self,
+        *,
+        shot_key: str,
+        kind: str,
+        window_kickoff: str | None,
+        claimed_at: str,
+        token: str,
+        stale_before: str,
+    ) -> bool:
+        """Claim one shot key for this run before any Odds API call.
+
+        The claim is a shots row with status ``claim:<token>`` and the claim
+        time in snapshot_ts. INSERT OR IGNORE on the primary key is atomic in
+        D1, so when two runs race for the same key exactly one row wins. A
+        claim older than ``stale_before`` (a run that died mid-shot) can be
+        taken over. A taken or skipped row is never overwritten here.
+        """
+        status = f"{CLAIM_PREFIX}{token}"
+        self.query(
+            "INSERT OR IGNORE INTO shots "
+            "(shot_key, kind, window_kickoff, snapshot_ts, credits_remaining, status) "
+            "VALUES (?, ?, ?, ?, NULL, ?)",
+            [shot_key, kind, window_kickoff, claimed_at, status],
+        )
+        self.query(
+            "UPDATE shots SET status = ?, snapshot_ts = ? "
+            "WHERE shot_key = ? AND status LIKE ? AND status <> ? AND snapshot_ts < ?",
+            [status, claimed_at, shot_key, f"{CLAIM_PREFIX}%", status, stale_before],
+        )
+        rows = self.query("SELECT status FROM shots WHERE shot_key = ?", [shot_key])
+        return bool(rows) and rows[0].get("status") == status
+
+    def release_claim(self, shot_key: str, token: str) -> None:
+        self.query(
+            "DELETE FROM shots WHERE shot_key = ? AND status = ?",
+            [shot_key, f"{CLAIM_PREFIX}{token}"],
+        )
+
     def fetch_snapshots(self) -> list[SnapshotRow]:
         rows = self.query(
             "SELECT snapshot_ts, game_id, event_id, book, market, side, point, price, "
@@ -203,12 +247,33 @@ def _urlopen_post(url: str, headers: dict[str, str], body: bytes) -> tuple[int |
     outcome = _perform(request)
     if outcome[0] == "http":
         raise PipelineError(f"HTTP {outcome[1]} from d1")
+    if outcome[0] == "timeout":
+        raise PipelineError("request timed out for d1")
     if outcome[0] == "network":
         raise PipelineError("request failed for d1")
     return outcome[1]
 
 
+# Three tries in all. A read timeout or a 5xx is retried after these pauses;
+# a 4xx is not. Every D1 statement the pipeline sends is idempotent
+# (CREATE IF NOT EXISTS, INSERT OR REPLACE, INSERT OR IGNORE, SELECT, and a
+# DELETE keyed on this run's claim), so a retry after a lost response is safe.
+RETRY_DELAYS: tuple[float, ...] = (2.0, 5.0)
+_sleep = time.sleep
+
+
 def _perform(request):
+    attempts = len(RETRY_DELAYS) + 1
+    for attempt in range(attempts):
+        outcome = _perform_once(request)
+        if not _retryable(outcome) or attempt == attempts - 1:
+            return outcome
+        print(f"d1 retry {attempt + 1}/{attempts - 1} after {_describe(outcome)}")
+        _sleep(RETRY_DELAYS[attempt])
+    return outcome
+
+
+def _perform_once(request):
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             raw = response.read()
@@ -216,5 +281,23 @@ def _perform(request):
             return ("ok", (status, raw))
     except urllib.error.HTTPError as exc:
         return ("http", exc.code)
-    except urllib.error.URLError:
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            return ("timeout", None)
         return ("network", None)
+    except TimeoutError:
+        # socket.timeout is TimeoutError. A read timeout after the request
+        # was sent surfaces here, not as URLError.
+        return ("timeout", None)
+
+
+def _retryable(outcome) -> bool:
+    if outcome[0] == "timeout":
+        return True
+    return outcome[0] == "http" and int(outcome[1]) >= 500
+
+
+def _describe(outcome) -> str:
+    if outcome[0] == "timeout":
+        return "timeout"
+    return f"HTTP {outcome[1]}"

@@ -9,6 +9,7 @@ status and the endpoint name before they leave this module.
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -96,15 +97,38 @@ def _urlopen_get(endpoint: str, path: str, params: dict[str, str]):
         headers={"Accept": "application/json", "User-Agent": "football-pipeline"},
         method="GET",
     )
-    outcome = _perform(request)
+    outcome = _perform(request, endpoint)
     if outcome[0] == "http":
         raise PipelineError(f"HTTP {outcome[1]} from {endpoint}")
+    if outcome[0] == "timeout":
+        raise PipelineError(f"request timed out for {endpoint}")
     if outcome[0] == "network":
         raise PipelineError(f"request failed for {endpoint}")
     return outcome[1]
 
 
-def _perform(request):
+# Three tries in all. A timeout or a 5xx is retried after these pauses; a
+# 4xx (bad key, out of credits) is not. /events costs 0. A retried /odds
+# call can cost 2 more credits only when the first attempt reached the API
+# and its response was lost, so the worst case is 4 extra credits per shot.
+RETRY_DELAYS: tuple[float, ...] = (2.0, 5.0)
+_sleep = time.sleep
+
+
+def _perform(request, endpoint: str = "odds"):
+    """Read a response, retrying timeouts and 5xx a bounded number of times."""
+    attempts = len(RETRY_DELAYS) + 1
+    for attempt in range(attempts):
+        outcome = _perform_once(request)
+        if not _retryable(outcome) or attempt == attempts - 1:
+            return outcome
+        reason = "timeout" if outcome[0] == "timeout" else f"HTTP {outcome[1]}"
+        print(f"{endpoint} retry {attempt + 1}/{attempts - 1} after {reason}")
+        _sleep(RETRY_DELAYS[attempt])
+    return outcome
+
+
+def _perform_once(request):
     """Read a response. Failures return a tag so the caller can raise cleanly.
 
     Raising inside the except block would chain the urllib error, and that
@@ -118,5 +142,16 @@ def _perform(request):
             return ("ok", (status, headers, body))
     except urllib.error.HTTPError as exc:
         return ("http", exc.code)
-    except urllib.error.URLError:
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            return ("timeout", None)
         return ("network", None)
+    except TimeoutError:
+        # socket.timeout is TimeoutError; a read timeout lands here.
+        return ("timeout", None)
+
+
+def _retryable(outcome) -> bool:
+    if outcome[0] == "timeout":
+        return True
+    return outcome[0] == "http" and int(outcome[1]) >= 500

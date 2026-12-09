@@ -683,6 +683,8 @@ def _run(
     wait_max=None,
     clock=None,
     sleep=None,
+    fail_on_miss=False,
+    claim_token=None,
 ):
     if d1 is None:
         fake = SqliteD1()
@@ -698,6 +700,8 @@ def _run(
         wait_max=wait_max,
         clock=clock,
         sleep=sleep,
+        fail_on_miss=fail_on_miss,
+        claim_token=claim_token,
     )
     return code, transport, d1
 
@@ -1186,16 +1190,17 @@ def test_odds_dispatch_workflow_waits_and_keeps_the_crons():
     ]
     for line in old + added:
         assert line in text
-    assert "timeout-minutes: 60" in text
-    assert "group: odds-dispatch" in text
+    assert "timeout-minutes: 120" in text
+    assert "group: odds-dispatch-${{ github.event.schedule || github.event_name }}" in text
     assert "cancel-in-progress: false" in text
     assert "Phoenix does not observe DST" in text
-    assert "--wait-max-minutes 45" in text
+    assert "--wait-max-minutes 110" in text
+    assert "--wait-max-minutes 45" not in text
     assert "dispatch --dry-run" in text
     for line in text.splitlines():
         if "--dry-run" in line:
             assert "--wait-max-minutes" not in line
-    assert text.count("--wait-max-minutes 45") == 1
+    assert text.count("--wait-max-minutes 110") == 1
     assert "${{ secrets.ODDS_API_KEY }}" in text
     assert "echo" not in text
 

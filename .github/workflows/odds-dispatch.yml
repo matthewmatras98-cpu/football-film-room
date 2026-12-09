@@ -2,8 +2,39 @@ name: odds-dispatch
 
 on:
   schedule:
+    # Window starters. Each line is one close window and lists every tick
+    # for it, so its ticks share one concurrency group (the group key is the
+    # cron string). Any one tick that lands is enough: the run sleeps under
+    # the 110-minute wait cap and takes A at K-60, B at K-15, and L at
+    # K_late-15. Ticks sit off the hour at K-104..K-114, then about 15 and
+    # 30 minutes later (still before A's aim). UTC; Phoenix does not observe DST.
+    # Thursday night, K 01:15 Fri: 23:21/23:36/23:51 Thu = K-114/K-99/K-84.
+    - cron: "21,36,51 23 * * 4"
+    # Sunday early, K 18:00: 16:16/16:31/16:46 = K-104/K-89/K-74.
+    - cron: "16,31,46 16 * * 0"
+    # Sunday late, K 21:05 (L at 21:25): 19:21/19:36/19:51 = K-104/K-89/K-74.
+    # The 19:21 start's cap ends 21:11, after L's aim at 21:10.
+    - cron: "21,36,51 19 * * 0"
+    # Sunday night, K 01:20 Mon: 23:26/23:41/23:56 Sun = K-114/K-99/K-84.
+    - cron: "26,41,56 23 * * 0"
+    # Monday night, K 01:15 Tue: 23:21/23:36/23:51 Mon = K-114/K-99/K-84.
+    - cron: "21,36,51 23 * * 1"
+    # Saturday late season, K 22:00 (Week 15 SEA@PHI): 20:11/20:26/20:41 = K-109/K-94/K-79.
+    - cron: "11,26,41 20 * * 6"
+    # Saturday night, K 01:20 Sun (Week 15 CHI@BUF): 23:26/23:41/23:56 Sat = K-114/K-99/K-84.
+    - cron: "26,41,56 23 * * 6"
+    # Christmas Day 2026: K 18:00 (16:16/16:31/16:46 = K-104/K-89/K-74),
+    # K 21:30 (19:41/19:56 = K-109/K-94), K 01:15 Sat Dec 26 (23:21/23:36/23:51 Fri = K-114/K-99/K-84).
+    - cron: "16,31,46 16 25 12 *"
+    - cron: "41,56 19 25 12 *"
+    - cron: "21,36,51 23 25 12 *"
+    # Fallback ticks below are unchanged. They cover flexed or one-off
+    # kickoffs and the Tuesday/Wednesday/Saturday fixed shots. Every run
+    # claims a shot key in D1 before any Odds API call, so overlapping runs
+    # from different lines never fetch the same shot twice.
     # Half-hour ticks every day. GitHub may delay or drop these; the job waits
     # inside the run so a close shot does not depend on the tick landing in the window.
+    # In Week 13 (Dec 2-8, 2026) only 40 of 464 scheduled ticks ran.
     - cron: "7,37 12-23 * * *"
     - cron: "7,37 0-3 * * *"
     # Game days, every 10 minutes, offset off :00. Phoenix does not observe DST,
@@ -41,14 +72,17 @@ on:
 permissions:
   contents: read
 
+# One group per cron line, so a window's redundant ticks queue behind each
+# other (GitHub keeps one pending run per group and cancels older pending
+# ones; that is fine because the in-job D1 claim is the real guard).
 concurrency:
-  group: odds-dispatch
+  group: odds-dispatch-${{ github.event.schedule || github.event_name }}
   cancel-in-progress: false
 
 jobs:
   dispatch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -79,7 +113,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             uv run --frozen python -m football_pipeline dispatch --dry-run
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            uv run --frozen python -m football_pipeline dispatch --wait-max-minutes 45
+            uv run --frozen python -m football_pipeline dispatch --wait-max-minutes 110
           else
             uv run --frozen python -m football_pipeline dispatch
           fi

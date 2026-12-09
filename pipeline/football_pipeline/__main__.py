@@ -175,6 +175,8 @@ def _dispatch(args: argparse.Namespace) -> int:
         d1=D1Client(account, database, token),
         dry_run=args.dry_run,
         wait_max=None if args.dry_run else wait_max,
+        # A missed A or B close shot exits 1 so the run shows red.
+        fail_on_miss=not args.dry_run,
     )
 
 
@@ -355,7 +357,7 @@ def _parser() -> argparse.ArgumentParser:
         "--wait-max-minutes",
         type=int,
         default=0,
-        help="sleep until the next close-shot aim when it falls inside this cap (scheduled runs use 45)",
+        help="sleep until the next close-shot aim when it falls inside this cap (scheduled runs use 110)",
     )
     pull.add_argument("--out", type=Path, required=True, help="gitignored close-table path")
     lines.add_argument("--as-of", dest="as_of", default=None, help="ISO-8601 timestamp with offset")
