@@ -40,12 +40,13 @@ from __future__ import annotations
 
 import os
 import time
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from football_pipeline.close import Game
-from football_pipeline.d1 import D1Client, ShotRecord
+from football_pipeline.d1 import CLAIM_PREFIX, D1Client, ShotRecord
 from football_pipeline.odds import OddsClient
 from football_pipeline.schema import PipelineError, format_ts
 from football_pipeline.snapshot import events_from_payload, rows_from_odds
@@ -69,6 +70,15 @@ CATCHUP_AFTER = timedelta(minutes=30)
 # and L at K_late-15 are inside (K-40, K-5] and still before the catch-up
 # line at K-10. Fixed shots have no aim.
 CLOSE_AIM_BEFORE = {"A": timedelta(minutes=60), "B": timedelta(minutes=15), "L": timedelta(minutes=15)}
+# A is never taken once B's slot opens at K-40, so a missing A is final then.
+A_CLOSES_BEFORE = timedelta(minutes=40)
+# A claim older than this belongs to a run that died mid-shot; another run
+# may take the shot over. A real shot finishes in seconds.
+CLAIM_STALE_AFTER = timedelta(minutes=15)
+# Pauses between the three tries of the shots read after a wake. The D1
+# client already retries each request; this covers a longer D1 outage.
+SHOT_READ_RETRY_DELAYS: tuple[float, ...] = (15.0, 30.0)
+MISS_KIND = "miss"
 
 
 @dataclass(frozen=True)
@@ -245,11 +255,21 @@ def run_dispatch(
     clock: Callable[[], datetime] | None = None,
     sleep: Callable[[float], None] | None = None,
     ready_keys: set[str] | None = None,
+    claim_token: str | None = None,
+    fail_on_miss: bool = False,
 ) -> int:
+    """Take the due shots. With ``fail_on_miss``, fail the run on a missed shot.
+
+    The CLI always passes ``fail_on_miss=True`` for a real dispatch. Exit 1
+    then means a window's A slot (closes at K-40) or B slot (closes at
+    kickoff) passed with no taken or budget-skipped row. Each miss fails one
+    run only: a ``miss:<key>`` row records it.
+    """
     if now.tzinfo is None:
         raise PipelineError("dispatch now must include a timezone")
+    token = claim_token or _default_claim_token()
     if wait_max is not None and wait_max > timedelta(0) and not dry_run:
-        return _dispatch_waiting(
+        code, finished = _dispatch_waiting(
             now=now,
             games=games,
             odds=odds,
@@ -257,7 +277,34 @@ def run_dispatch(
             wait_max=wait_max,
             clock=clock,
             sleep=sleep,
+            token=token,
         )
+    else:
+        finished = now.astimezone(timezone.utc).replace(microsecond=0)
+        code = _dispatch_once(
+            now=finished,
+            games=games,
+            odds=odds,
+            d1=d1,
+            dry_run=dry_run,
+            ready_keys=ready_keys,
+            token=token,
+        )
+    if code != 0 or dry_run or not fail_on_miss:
+        return code
+    return _fail_on_missed_shots(games, d1, finished)
+
+
+def _dispatch_once(
+    *,
+    now: datetime,
+    games: list[Game],
+    odds: OddsClient,
+    d1: D1Client,
+    dry_run: bool,
+    ready_keys: set[str] | None,
+    token: str,
+) -> int:
     now = now.astimezone(timezone.utc).replace(microsecond=0)
     d1.apply_schema()
     stored = d1.fetch_shots()
@@ -268,12 +315,55 @@ def run_dispatch(
         match_events(events_from_payload(payload), games)
         print("dry_run ok")
         return 0
-    due = plan_shots(games, now, {shot.shot_key for shot in stored})
+    due = plan_shots(games, now, planning_keys(stored, now))
     if ready_keys is not None:
         due = [shot for shot in due if shot.shot_key in ready_keys]
     if not due:
         print("no shot due")
         return 0
+    # The real duplicate guard: claim every key in D1 before any Odds API
+    # call. A second run for the same window (a redundant cron tick, another
+    # cron line, or a queued run) loses the claim and makes no call at all.
+    claimed: list[PlannedShot] = []
+    for shot in due:
+        if d1.claim_shot(
+            shot_key=shot.shot_key,
+            kind=shot.kind,
+            window_kickoff=format_ts(shot.window_kickoff),
+            claimed_at=format_ts(now),
+            token=token,
+            stale_before=format_ts(now - CLAIM_STALE_AFTER),
+        ):
+            claimed.append(shot)
+        else:
+            print(f"already claimed {shot.shot_key}")
+    if not claimed:
+        print("no shot due")
+        return 0
+    done: set[str] = set()
+    try:
+        return _take(now, games, odds, d1, stored, claimed, done)
+    finally:
+        for shot in claimed:
+            if shot.shot_key in done:
+                continue
+            try:
+                d1.release_claim(shot.shot_key, token)
+            except PipelineError:
+                # The claim goes stale after CLAIM_STALE_AFTER and another
+                # run can take the shot over.
+                print(f"could not release claim {shot.shot_key}")
+
+
+def _take(
+    now: datetime,
+    games: list[Game],
+    odds: OddsClient,
+    d1: D1Client,
+    stored: list[ShotRecord],
+    due: list[PlannedShot],
+    done: set[str],
+) -> int:
     payload, headers = odds.get_events()
     match_events(events_from_payload(payload), games)
     remaining = _remaining(headers, stored)
@@ -290,6 +380,7 @@ def run_dispatch(
                 status="skipped",
             )
         )
+        done.add(shot.shot_key)
         _notice(f"skipped {shot.shot_key} x-requests-remaining={remaining}")
         _catchup_notice(now, shot)
     if not take:
@@ -313,10 +404,75 @@ def run_dispatch(
                 status="taken",
             )
         )
+        done.add(shot.shot_key)
         _catchup_notice(now, shot)
     print(f"d1 shots: wrote {len(take)} row(s)")
     print(f"dispatch took {len(take)} shot(s), skipped {len(skip)}")
     return 0
+
+
+def planning_keys(stored: list[ShotRecord], now: datetime) -> set[str]:
+    """Keys the planner treats as done. A stale claim is not done."""
+    cutoff = format_ts(now - CLAIM_STALE_AFTER)
+    keys: set[str] = set()
+    for shot in stored:
+        if shot.status.startswith(CLAIM_PREFIX) and (shot.snapshot_ts or "") < cutoff:
+            continue
+        keys.add(shot.shot_key)
+    return keys
+
+
+def missed_shots(games: list[Game], shots: list[ShotRecord], now: datetime) -> list[str]:
+    """Close shot keys whose window has closed with no taken or skipped row.
+
+    A closes at K-40 (after that a missed A is never taken) and B closes at
+    kickoff. Windows whose kickoff is more than MISSED_FOR ago are ignored.
+    A budget skip is a decision, not a miss. L is not checked: the window's
+    B still gives the late kick a close inside 5-75 minutes.
+    """
+    now = now.astimezone(timezone.utc)
+    recorded = {
+        shot.shot_key for shot in shots if shot.status in {"taken", "skipped"}
+    }
+    flagged = {shot.shot_key for shot in shots if shot.kind == MISS_KIND}
+    missed: list[str] = []
+    for window in group_windows(games):
+        if now - window.kickoff > MISSED_FOR:
+            continue
+        stamp = format_ts(window.kickoff)
+        for kind, closes in (("A", window.kickoff - A_CLOSES_BEFORE), ("B", window.kickoff)):
+            key = f"{kind}:{stamp}"
+            if now < closes or key in recorded or f"{MISS_KIND}:{key}" in flagged:
+                continue
+            missed.append(key)
+    return missed
+
+
+def _fail_on_missed_shots(games: list[Game], d1: D1Client, now: datetime) -> int:
+    missed = missed_shots(games, _fetch_shots_with_retry(d1, None), now)
+    for key in missed:
+        print(f"::error::missed close shot {key}")
+        _summary(f"missed close shot {key}")
+        d1.insert_shot(
+            ShotRecord(
+                shot_key=f"{MISS_KIND}:{key}",
+                kind=MISS_KIND,
+                window_kickoff=key.split(":", 1)[1],
+                snapshot_ts=format_ts(now),
+                credits_remaining=None,
+                status="missed",
+            )
+        )
+    return 1 if missed else 0
+
+
+def _default_claim_token() -> str:
+    run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "").strip()
+    suffix = uuid.uuid4().hex[:8]
+    if run_id:
+        return f"{run_id}.{attempt or '1'}.{suffix}"
+    return f"local.{suffix}"
 
 
 # GitHub's docs say scheduled workflows can be delayed or dropped under high
@@ -324,7 +480,9 @@ def run_dispatch(
 # 15:33, ... 23:45, 01:05 UTC) instead of at :07/:37. TNF IND@HOU (K=01:15
 # UTC) missed Shot A entirely, and Shot B fired as a catch-up at K-8.7m.
 # Cron alone can't hit a 35-minute window, so waiting inside the job removes
-# the dependency on cron timing.
+# the dependency on cron timing. In Week 13 (Dec 2-8) only 40 of 464 ticks
+# ran, so each window also has its own redundant starter ticks and the
+# scheduled cap covers A, B, and L from one start.
 def _dispatch_waiting(
     *,
     now: datetime,
@@ -334,15 +492,17 @@ def _dispatch_waiting(
     wait_max: timedelta,
     clock: Callable[[], datetime] | None,
     sleep: Callable[[float], None] | None,
-) -> int:
+    token: str,
+) -> tuple[int, datetime]:
     """Sleep to close-shot aims that fall inside ``wait_max``, then dispatch.
 
     Aims are K-60, K-15, and K_late-15. A shot whose aim is already behind
     us is taken on this tick. A due shot whose aim is still ahead is taken
     now only when it sits past the cap; otherwise this run sleeps to it, or
     leaves it for a later run that still has room. Each wake re-reads D1
-    and calls the normal dispatch. Fixed slots inside the cap are wakes too,
-    so a sleep does not skip Tuesday, Wednesday, or Saturday.
+    (with retries) and calls the normal dispatch. Fixed slots inside the cap
+    are wakes too, so a sleep does not skip Tuesday, Wednesday, or Saturday.
+    Returns the exit code and the clock at the end of the run.
     """
     current = now.astimezone(timezone.utc).replace(microsecond=0)
     deadline = current + wait_max
@@ -351,27 +511,38 @@ def _dispatch_waiting(
     dispatched_at: set[datetime] = set()
     d1.apply_schema()
     while True:
-        keys = _shot_keys(d1)
+        keys = _shot_keys(d1, current, sleep_fn)
         ready = _ready_shot_keys(games, current, keys, deadline, wait_max)
         if ready and current not in dispatched_at:
             dispatched_at.add(current)
-            code = run_dispatch(
+            code = _dispatch_once(
                 now=current,
                 games=games,
                 odds=odds,
                 d1=d1,
+                dry_run=False,
                 ready_keys=ready,
+                token=token,
             )
             if code != 0:
-                return code
-            keys = _shot_keys(d1)
+                return code, current
+            keys = _shot_keys(d1, current, sleep_fn)
         wake = _next_wake(games, current, keys, deadline)
         if wake is None:
             # A due shot left unready is being held for a later run. Do not
             # fall through to an unfiltered dispatch and take it early.
             if current in dispatched_at or plan_shots(games, current, keys):
-                return 0
-            return run_dispatch(now=current, games=games, odds=odds, d1=d1)
+                return 0, current
+            code = _dispatch_once(
+                now=current,
+                games=games,
+                odds=odds,
+                d1=d1,
+                dry_run=False,
+                ready_keys=None,
+                token=token,
+            )
+            return code, current
         delay = (wake - current).total_seconds()
         if delay > 0:
             print(f"wait {int(delay)}s until {format_ts(wake)}")
@@ -384,8 +555,31 @@ def _wall_clock() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _shot_keys(d1: D1Client) -> set[str]:
-    return {shot.shot_key for shot in d1.fetch_shots()}
+def _shot_keys(
+    d1: D1Client,
+    now: datetime,
+    sleep: Callable[[float], None] | None,
+) -> set[str]:
+    """Stored keys after a wake. The read is retried: on Dec 8 a single D1
+    timeout here, after a 26-minute sleep, lost the MNF A and B shots."""
+    return planning_keys(_fetch_shots_with_retry(d1, sleep), now)
+
+
+def _fetch_shots_with_retry(
+    d1: D1Client,
+    sleep: Callable[[float], None] | None,
+) -> list[ShotRecord]:
+    sleep_fn = sleep or time.sleep
+    attempts = len(SHOT_READ_RETRY_DELAYS) + 1
+    for attempt in range(attempts):
+        try:
+            return d1.fetch_shots()
+        except PipelineError as exc:
+            if attempt == attempts - 1:
+                raise
+            print(f"shots read retry {attempt + 1}/{attempts - 1} after: {exc}")
+            sleep_fn(SHOT_READ_RETRY_DELAYS[attempt])
+    raise PipelineError("D1 query failed")
 
 
 def _aim_at(shot: PlannedShot) -> datetime | None:
@@ -548,6 +742,10 @@ def _catchup_notice(now: datetime, shot: PlannedShot) -> None:
 
 def _notice(message: str) -> None:
     print(f"::notice::{message}")
+    _summary(message)
+
+
+def _summary(message: str) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
