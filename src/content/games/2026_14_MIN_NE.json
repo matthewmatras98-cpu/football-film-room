@@ -31,16 +31,16 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-09T00:01:59Z",
+  "generated_at": "2026-12-11T04:19:33Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,30 +333,62 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Drake Maye",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Fibula"
+        }
+      ],
+      "away": [
+        {
+          "player": "Andrew Van Ginkel",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Blake Cashman",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Isaiah Rodgers",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Thigh"
+        },
+        {
+          "player": "Myles Price",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Groin"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 39,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-10T20:00:00-05:00/2026-12-10T21:00:00-05:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 2,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-10T20:00:00-05:00/2026-12-10T21:00:00-05:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 8,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-10T20:00:00-05:00/2026-12-10T21:00:00-05:00"
+        "range": null
       },
-      "summary": "Mostly Cloudy"
+      "summary": null
     },
     "story_prompts": [
       {
