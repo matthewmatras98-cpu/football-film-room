@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-07T01:05:02Z",
+    "ts": "2026-12-12T16:07:02Z",
     "home_spread": -2.5,
-    "total": 44,
-    "n_books": 6
+    "total": 43.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,25 @@
       "home_spread": -2.5,
       "total": 44,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-12T16:07:02Z",
+      "home_spread": -2.5,
+      "total": 43.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,8 +340,64 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Bilhal Kone",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Olaivavega Ioane",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Hand"
+        },
+        {
+          "player": "Rashod Bateman",
+          "position": "WR",
+          "status": "Doubtful",
+          "detail": "Illness"
+        },
+        {
+          "player": "Trey Hendrickson",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Tyler Loop",
+          "position": "K",
+          "status": "Questionable",
+          "detail": "Groin"
+        }
+      ],
+      "away": [
+        {
+          "player": "Antoine Winfield Jr.",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Chris Godwin Jr.",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Cody Mauch",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Justin Skule",
+          "position": "T",
+          "status": "Out",
+          "detail": "Calf"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -351,7 +414,7 @@
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": 3,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"

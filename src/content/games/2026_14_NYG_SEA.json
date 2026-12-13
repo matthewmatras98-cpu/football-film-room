@@ -18,10 +18,10 @@
     "n_books": 4
   },
   "line_latest": {
-    "ts": "2026-12-07T01:05:02Z",
-    "home_spread": -7,
-    "total": 41,
-    "n_books": 4
+    "ts": "2026-12-12T16:07:02Z",
+    "home_spread": -9,
+    "total": 40,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,25 @@
       "home_spread": -7,
       "total": 41,
       "n_books": 4
+    },
+    {
+      "ts": "2026-12-12T16:07:02Z",
+      "home_spread": -9,
+      "total": 40,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,25 +340,69 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Abraham Lucas",
+          "position": "T",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Jarran Reed",
+          "position": "DT",
+          "status": "Doubtful",
+          "detail": "Toe"
+        },
+        {
+          "player": "Michael Dickson",
+          "position": "P",
+          "status": "Questionable",
+          "detail": "Not injury related - personal matter"
+        },
+        {
+          "player": "Nehemiah Pritchett",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Quenton Nelson",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Korie Black",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Tyrone Tracy Jr.",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 47,
+        "value": 46,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-08:00/2026-12-13T14:00:00-08:00"
       },
       "wind_mph": {
-        "value": 8,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-08:00/2026-12-13T14:00:00-08:00"
       },
       "precip_prob_pct": {
-        "value": 88,
+        "value": 84,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-08:00/2026-12-13T14:00:00-08:00"

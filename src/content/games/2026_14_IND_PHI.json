@@ -18,10 +18,10 @@
     "n_books": 4
   },
   "line_latest": {
-    "ts": "2026-12-07T01:05:02Z",
-    "home_spread": -4,
+    "ts": "2026-12-12T16:07:02Z",
+    "home_spread": -3,
     "total": 42.5,
-    "n_books": 4
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,25 @@
       "home_spread": -4,
       "total": 42.5,
       "n_books": 4
+    },
+    {
+      "ts": "2026-12-12T16:07:02Z",
+      "home_spread": -3,
+      "total": 42.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,13 +340,87 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Dallas Goedert",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Jeremiah Trotter Jr.",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Jonathan Jones",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Kelee Ringo",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Kenny Moore II",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Riq Woolen",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Tank Bigsby",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Abdomen"
+        }
+      ],
+      "away": [
+        {
+          "player": "Andrew Ogletree",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Arden Key",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Micheal Clemons",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Toe"
+        },
+        {
+          "player": "Seth McGowan",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Will Mallory",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Hamstring"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 54,
+        "value": 55,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
@@ -351,12 +432,12 @@
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": 2,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
       },
-      "summary": "Sunny"
+      "summary": "Mostly Sunny"
     },
     "story_prompts": [
       {

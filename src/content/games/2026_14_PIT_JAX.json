@@ -18,10 +18,10 @@
     "n_books": 3
   },
   "line_latest": {
-    "ts": "2026-12-07T01:05:02Z",
+    "ts": "2026-12-12T16:07:02Z",
     "home_spread": -6.5,
-    "total": 41.5,
-    "n_books": 3
+    "total": 38.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,9 +29,15 @@
       "home_spread": -6.5,
       "total": 41.5,
       "n_books": 3
+    },
+    {
+      "ts": "2026-12-12T16:07:02Z",
+      "home_spread": -6.5,
+      "total": 38.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
@@ -339,24 +345,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 68,
+        "value": 67,
         "source": "nws",
         "sample": null,
         "range": "2026-12-14T20:00:00-05:00/2026-12-14T21:00:00-05:00"
       },
       "wind_mph": {
-        "value": 13,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2026-12-14T20:00:00-05:00/2026-12-14T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 55,
+        "value": 97,
         "source": "nws",
         "sample": null,
         "range": "2026-12-14T20:00:00-05:00/2026-12-14T21:00:00-05:00"
       },
-      "summary": "Rain Showers Likely"
+      "summary": "Showers And Thunderstorms"
     },
     "story_prompts": [
       {

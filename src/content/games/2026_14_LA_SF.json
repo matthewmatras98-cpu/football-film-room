@@ -18,10 +18,10 @@
     "n_books": 7
   },
   "line_latest": {
-    "ts": "2026-12-07T01:05:02Z",
-    "home_spread": -4,
-    "total": 47.5,
-    "n_books": 7
+    "ts": "2026-12-12T16:07:02Z",
+    "home_spread": -5.5,
+    "total": 46.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,25 @@
       "home_spread": -4,
       "total": 47.5,
       "n_books": 7
+    },
+    {
+      "ts": "2026-12-12T16:07:02Z",
+      "home_spread": -5.5,
+      "total": 46.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,8 +340,52 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Deebo Samuel Sr.",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Dominick Puni",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Mike Evans",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Achilles"
+        },
+        {
+          "player": "Upton Stout",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Josh Wallace",
+          "position": "CB",
+          "status": "Doubtful",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Myles Garrett",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Omar Speights",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -345,7 +396,7 @@
         "range": "2026-12-13T13:00:00-08:00/2026-12-13T14:00:00-08:00"
       },
       "wind_mph": {
-        "value": 5,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-08:00/2026-12-13T14:00:00-08:00"

@@ -8,7 +8,7 @@
   "away": "MIN",
   "venue": "Gillette Stadium",
   "roof": "outdoors",
-  "surface": "fieldturf",
+  "surface": null,
   "home_rest": 4,
   "away_rest": 4,
   "line_open": {
@@ -31,7 +31,7 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",

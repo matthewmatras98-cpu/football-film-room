@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-07T01:05:02Z",
-    "home_spread": 16.5,
-    "total": 42.5,
-    "n_books": 6
+    "ts": "2026-12-12T16:07:02Z",
+    "home_spread": 15.5,
+    "total": 41,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,25 @@
       "home_spread": 16.5,
       "total": 42.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-12T16:07:02Z",
+      "home_spread": 15.5,
+      "total": 41,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-11T04:19:33Z",
+  "generated_at": "2026-12-13T02:43:57Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,13 +340,75 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Austin Jackson",
+          "position": "T",
+          "status": "Doubtful",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Dante Trader Jr.",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Jared Wayne",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Malik Willis",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Ollie Gordon II",
+          "position": "RB",
+          "status": "Doubtful",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Trey Moore",
+          "position": "LB",
+          "status": "Doubtful",
+          "detail": "Ankle"
+        }
+      ],
+      "away": [
+        {
+          "player": "Colston Loveland",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "D'Andre Swift",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Hayden Large",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Abdomen"
+        },
+        {
+          "player": "Josh Blackwell",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 81,
+        "value": 82,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
@@ -351,12 +420,12 @@
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 40,
+        "value": 13,
         "source": "nws",
         "sample": null,
         "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
       },
-      "summary": "Chance Showers And Thunderstorms"
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {
