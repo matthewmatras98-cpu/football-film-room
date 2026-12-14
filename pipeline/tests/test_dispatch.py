@@ -685,6 +685,7 @@ def _run(
     sleep=None,
     fail_on_miss=False,
     claim_token=None,
+    aim_only=False,
 ):
     if d1 is None:
         fake = SqliteD1()
@@ -702,6 +703,7 @@ def _run(
         sleep=sleep,
         fail_on_miss=fail_on_miss,
         claim_token=claim_token,
+        aim_only=aim_only,
     )
     return code, transport, d1
 
@@ -1191,7 +1193,7 @@ def test_odds_dispatch_workflow_waits_and_keeps_the_crons():
     for line in old + added:
         assert line in text
     assert "timeout-minutes: 120" in text
-    assert "group: odds-dispatch-${{ github.event.schedule || github.event_name }}" in text
+    assert "group: odds-dispatch-${{ github.event.schedule || inputs.aim || github.event_name }}" in text
     assert "cancel-in-progress: false" in text
     assert "Phoenix does not observe DST" in text
     assert "--wait-max-minutes 110" in text

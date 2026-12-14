@@ -165,6 +165,8 @@ def _dispatch(args: argparse.Namespace) -> int:
     )
     if args.wait_max_minutes < 0:
         raise PipelineError("--wait-max-minutes must be >= 0")
+    if args.aim_only and args.wait_max_minutes:
+        raise PipelineError("--aim-only cannot be combined with --wait-max-minutes")
     now = parse_ts(args.now) if args.now else datetime.now(timezone.utc)
     games, _source = load_games(fixture=args.schedules)
     wait_max = timedelta(minutes=args.wait_max_minutes) if args.wait_max_minutes else None
@@ -177,6 +179,8 @@ def _dispatch(args: argparse.Namespace) -> int:
         wait_max=None if args.dry_run else wait_max,
         # A missed A or B close shot exits 1 so the run shows red.
         fail_on_miss=not args.dry_run,
+        # Worker-triggered runs take only shots whose aim has arrived.
+        aim_only=args.aim_only and not args.dry_run,
     )
 
 
@@ -358,6 +362,11 @@ def _parser() -> argparse.ArgumentParser:
         type=int,
         default=0,
         help="sleep until the next close-shot aim when it falls inside this cap (scheduled runs use 110)",
+    )
+    dispatch.add_argument(
+        "--aim-only",
+        action="store_true",
+        help="take only shots whose aim has arrived and hold the rest; no waiting (Worker-triggered runs)",
     )
     pull.add_argument("--out", type=Path, required=True, help="gitignored close-table path")
     lines.add_argument("--as-of", dest="as_of", default=None, help="ISO-8601 timestamp with offset")
