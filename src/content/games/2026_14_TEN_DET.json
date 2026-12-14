@@ -8,7 +8,7 @@
   "away": "TEN",
   "venue": "Ford Field",
   "roof": "dome",
-  "surface": "fieldturf",
+  "surface": null,
   "home_rest": 7,
   "away_rest": 7,
   "line_open": {
@@ -37,7 +37,7 @@
       "n_books": 9
     }
   ],
-  "generated_at": "2026-12-13T02:43:57Z",
+  "generated_at": "2026-12-14T02:25:33Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",

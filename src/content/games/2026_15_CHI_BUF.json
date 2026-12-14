@@ -31,13 +31,14 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-13T02:43:57Z",
+  "generated_at": "2026-12-14T02:25:33Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
     "ngs_via_nflverse",
-    "odds_api"
+    "odds_api",
+    "nws"
   ],
   "injuries_status": "pending",
   "sections": {
@@ -338,24 +339,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": null,
+        "value": 33,
         "source": "nws",
         "sample": null,
-        "range": null
+        "range": "2026-12-19T20:00:00-05:00/2026-12-19T21:00:00-05:00"
       },
       "wind_mph": {
-        "value": null,
+        "value": 5,
         "source": "nws",
         "sample": null,
-        "range": null
+        "range": "2026-12-19T20:00:00-05:00/2026-12-19T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": null,
+        "value": 16,
         "source": "nws",
         "sample": null,
-        "range": null
+        "range": "2026-12-19T20:00:00-05:00/2026-12-19T21:00:00-05:00"
       },
-      "summary": null
+      "summary": "Slight Chance Snow Showers"
     },
     "story_prompts": [
       {

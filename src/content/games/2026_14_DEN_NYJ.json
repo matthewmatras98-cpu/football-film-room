@@ -8,7 +8,7 @@
   "away": "DEN",
   "venue": "MetLife Stadium",
   "roof": "outdoors",
-  "surface": "fieldturf",
+  "surface": null,
   "home_rest": 14,
   "away_rest": 7,
   "line_open": {
@@ -37,15 +37,14 @@
       "n_books": 9
     }
   ],
-  "generated_at": "2026-12-13T02:43:57Z",
+  "generated_at": "2026-12-14T02:25:33Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
     "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
   "injuries_status": "reported",
   "sections": {
@@ -384,24 +383,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 54,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 9,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 2,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-13T13:00:00-05:00/2026-12-13T14:00:00-05:00"
+        "range": null
       },
-      "summary": "Sunny"
+      "summary": null
     },
     "story_prompts": [
       {

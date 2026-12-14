@@ -37,16 +37,17 @@
       "n_books": 9
     }
   ],
-  "generated_at": "2026-12-13T02:43:57Z",
+  "generated_at": "2026-12-14T02:25:33Z",
   "data_through_week": 13,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -339,13 +340,51 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Bhayshul Tuten",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Parker Washington",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Brandin Echols",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Donte Kent",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jack Sawyer",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Rico Dowdle",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Concussion"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 67,
+        "value": 68,
         "source": "nws",
         "sample": null,
         "range": "2026-12-14T20:00:00-05:00/2026-12-14T21:00:00-05:00"
@@ -357,12 +396,12 @@
         "range": "2026-12-14T20:00:00-05:00/2026-12-14T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 97,
+        "value": 73,
         "source": "nws",
         "sample": null,
         "range": "2026-12-14T20:00:00-05:00/2026-12-14T21:00:00-05:00"
       },
-      "summary": "Showers And Thunderstorms"
+      "summary": "Showers And Thunderstorms Likely"
     },
     "story_prompts": [
       {
