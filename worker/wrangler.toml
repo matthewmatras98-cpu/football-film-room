@@ -1,0 +1,38 @@
+# Cloudflare Worker that starts .github/workflows/odds-dispatch.yml at each
+# close-shot aim. See worker/README.md and the deploy steps Matthew follows.
+# Fits Workers Free: one cron trigger (Free allows 5 per account), about 288
+# invocations a day (Free allows 100,000 requests a day), at most 5
+# subrequests per tick (Free allows 50), and a few ms of CPU (Free allows 10).
+name = "football-odds-trigger"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# No public URL: the Worker only runs on its cron.
+workers_dev = false
+preview_urls = false
+
+[triggers]
+# Every 5 minutes, UTC. NFL kickoffs sit on 5-minute marks, so every aim
+# (K-60, K-15, K_late-15) is a tick. Keep TICK_MINUTES below in step.
+crons = ["*/5 * * * *"]
+
+[vars]
+TICK_MINUTES = "5"
+GITHUB_REPO = "matthewmatras98-cpu/football-film-room"
+WORKFLOW_FILE = "odds-dispatch.yml"
+GITHUB_REF = "main"
+SCHEDULE_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+# GITHUB_TOKEN is a Worker secret, never a var:
+#   npx wrangler@4 secret put GITHUB_TOKEN
+
+# The same D1 database the pipeline writes (table: shots). Fill both values
+# in on your own computer right before deploying, from:
+#   npx wrangler@4 d1 list
+# Do not commit the real values.
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_WITH_D1_DATABASE_NAME"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[observability]
+enabled = true

@@ -62,21 +62,42 @@ on:
     # 01:15 UTC Sat Dec 26. Date-specific so ordinary Fridays stay unchanged.
     - cron: "3,13,23,33,43,53 16-17,21,23 25 12 *"
     - cron: "3,13,23,33,43,53 0-1 26 12 *"
+  # Primary trigger: the Cloudflare Worker in worker/ calls workflow_dispatch
+  # at each aim (A at K-60, B at K-15, L at K_late-15, and the fixed slots)
+  # with aim_only=true, and once more at K-50 / K-10 / slot+15 if D1 shows the
+  # shot missing. The schedule above stays on as the backup.
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Check secrets, D1 schema, and event mapping. Calls /events only (0 credits)."
         type: boolean
         default: false
+      aim_only:
+        description: "Worker runs: take only shots whose aim has arrived, hold the rest, never wait."
+        type: boolean
+        default: false
+      aim:
+        description: "Worker runs: the aim this run is for (UTC, e.g. 2026-12-20T17:00:00Z). Names the run and its concurrency group."
+        type: string
+        default: ""
+      trigger:
+        description: "Who started the run (worker, worker-recheck, manual). Shown in the run name."
+        type: string
+        default: "manual"
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('odds-dispatch {0} {1}', inputs.trigger, inputs.aim) || 'odds-dispatch' }}
 
 permissions:
   contents: read
 
 # One group per cron line, so a window's redundant ticks queue behind each
-# other (GitHub keeps one pending run per group and cancels older pending
-# ones; that is fine because the in-job D1 claim is the real guard).
+# other, and one group per aim for Worker runs, so the Worker's dispatch and
+# its re-check for the same aim queue too. GitHub keeps one pending run per
+# group and cancels older pending ones. Worker runs and cron runs sit in
+# different groups and can overlap: the in-job D1 claim (INSERT OR IGNORE on
+# the shot key before any Odds API call) is what stops a double fetch.
 concurrency:
-  group: odds-dispatch-${{ github.event.schedule || github.event_name }}
+  group: odds-dispatch-${{ github.event.schedule || inputs.aim || github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -114,6 +135,9 @@ jobs:
             uv run --frozen python -m football_pipeline dispatch --dry-run
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             uv run --frozen python -m football_pipeline dispatch --wait-max-minutes 110
+          elif [ "${{ inputs.aim_only }}" = "true" ]; then
+            # Worker run: started at the aim, so no wait (no idle runner).
+            uv run --frozen python -m football_pipeline dispatch --aim-only
           else
             uv run --frozen python -m football_pipeline dispatch
           fi

@@ -32,6 +32,11 @@ behind us and still inside its window is taken on this tick. Fixed shots
 stay on their own clock. The windows above, the credit gates, the catch-up
 rule, and the one-row-per-key dedupe do not change. A dry run does not wait.
 
+A run started by the Cloudflare Worker trigger (aim_only) takes only the due
+shots whose aim has arrived (within AIM_EARLY), and fixed shots, and holds the
+rest without waiting: the Worker dispatches again at each aim. That keeps L
+for K_late-15 when the run for B's aim lands inside L's window.
+
 Budget skips write a shots row, emit ::notice::, append a step-summary line,
 and exit 0. HTTP, D1, and mapping errors propagate and exit non-zero.
 """
@@ -79,6 +84,9 @@ CLAIM_STALE_AFTER = timedelta(minutes=15)
 # client already retries each request; this covers a longer D1 outage.
 SHOT_READ_RETRY_DELAYS: tuple[float, ...] = (15.0, 30.0)
 MISS_KIND = "miss"
+# An aim_only run (started by the Worker at an aim) treats a close shot as
+# ready when its aim is at most this far ahead, to absorb clock skew.
+AIM_EARLY = timedelta(minutes=2)
 
 
 @dataclass(frozen=True)
@@ -257,6 +265,7 @@ def run_dispatch(
     ready_keys: set[str] | None = None,
     claim_token: str | None = None,
     fail_on_miss: bool = False,
+    aim_only: bool = False,
 ) -> int:
     """Take the due shots. With ``fail_on_miss``, fail the run on a missed shot.
 
@@ -264,9 +273,15 @@ def run_dispatch(
     then means a window's A slot (closes at K-40) or B slot (closes at
     kickoff) passed with no taken or budget-skipped row. Each miss fails one
     run only: a ``miss:<key>`` row records it.
+
+    With ``aim_only`` (Worker-triggered runs) the run never waits: it takes
+    the due shots whose aim has arrived and holds the others for the
+    Worker's next dispatch. It cannot be combined with ``wait_max``.
     """
     if now.tzinfo is None:
         raise PipelineError("dispatch now must include a timezone")
+    if aim_only and wait_max is not None and wait_max > timedelta(0):
+        raise PipelineError("aim_only runs do not wait; drop wait_max")
     token = claim_token or _default_claim_token()
     if wait_max is not None and wait_max > timedelta(0) and not dry_run:
         code, finished = _dispatch_waiting(
@@ -289,6 +304,7 @@ def run_dispatch(
             dry_run=dry_run,
             ready_keys=ready_keys,
             token=token,
+            aim_only=aim_only,
         )
     if code != 0 or dry_run or not fail_on_miss:
         return code
@@ -304,6 +320,7 @@ def _dispatch_once(
     dry_run: bool,
     ready_keys: set[str] | None,
     token: str,
+    aim_only: bool = False,
 ) -> int:
     now = now.astimezone(timezone.utc).replace(microsecond=0)
     d1.apply_schema()
@@ -318,6 +335,11 @@ def _dispatch_once(
     due = plan_shots(games, now, planning_keys(stored, now))
     if ready_keys is not None:
         due = [shot for shot in due if shot.shot_key in ready_keys]
+    if aim_only:
+        for shot in due:
+            if not _aim_reached(shot, now):
+                print(f"hold {shot.shot_key} until its aim")
+        due = [shot for shot in due if _aim_reached(shot, now)]
     if not due:
         print("no shot due")
         return 0
@@ -587,6 +609,12 @@ def _aim_at(shot: PlannedShot) -> datetime | None:
     if offset is None:
         return None
     return shot.window_kickoff - offset
+
+
+def _aim_reached(shot: PlannedShot, now: datetime) -> bool:
+    """True for a fixed shot, or a close shot whose aim is at most AIM_EARLY ahead."""
+    aim = _aim_at(shot)
+    return aim is None or aim <= now + AIM_EARLY
 
 
 def _ready_shot_keys(

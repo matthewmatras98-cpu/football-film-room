@@ -1,0 +1,13 @@
+{
+  "name": "football-odds-trigger",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker cron that starts odds-dispatch with workflow_dispatch at each close-shot aim.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
