@@ -31,7 +31,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-16T06:29:59Z",
+  "generated_at": "2026-12-17T17:11:11Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
@@ -339,7 +339,7 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 74,
+        "value": 73,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T14:00:00-07:00/2026-12-20T15:00:00-07:00"

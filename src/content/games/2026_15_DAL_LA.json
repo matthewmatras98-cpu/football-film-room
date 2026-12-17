@@ -31,7 +31,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-16T06:29:59Z",
+  "generated_at": "2026-12-17T17:11:11Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
@@ -195,10 +195,10 @@
           "range": "2026 wk1–14"
         },
         "time_to_throw": {
-          "value": null,
+          "value": 2.731272,
           "source": "ngs_via_nflverse",
-          "sample": null,
-          "range": null
+          "sample": 451,
+          "range": "2026 wk1–14"
         }
       },
       "away": {

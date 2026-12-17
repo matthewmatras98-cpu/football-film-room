@@ -31,15 +31,16 @@
       "n_books": 7
     }
   ],
-  "generated_at": "2026-12-16T06:29:59Z",
+  "generated_at": "2026-12-17T17:11:11Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -332,8 +333,70 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Daiyan Henley",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Derwin James",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Kimani Vidal",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Travis Burke",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Tre Harris",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Back"
+        }
+      ],
+      "away": [
+        {
+          "player": "Deebo Samuel Sr.",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Deommodore Lenoir",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dominick Puni",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dre Greenlaw",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Mike Evans",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Achilles"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",
