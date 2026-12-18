@@ -322,5 +322,5 @@ def test_workflow_takes_worker_inputs_and_keeps_the_cron_backup():
     for line in body.splitlines():
         assert "inputs.aim }}" not in line and "inputs.trigger" not in line
     assert len(re.findall(r'cron: "', text)) == 26
-    for expr in ("${{ vars.CF_ACCOUNT_ID }}", "${{ vars.D1_DATABASE_ID }}"):
+    for expr in ("${{ secrets.CF_ACCOUNT_ID }}", "${{ secrets.D1_DATABASE_ID }}"):
         assert expr in text

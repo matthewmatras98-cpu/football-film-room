@@ -63,8 +63,8 @@ def test_cards_refresh_workflow_is_card_only():
     for expr in (
         "${{ secrets.LEDGER_DEPLOY_KEY }}",
         "${{ secrets.CF_API_TOKEN }}",
-        "${{ vars.CF_ACCOUNT_ID }}",
-        "${{ vars.D1_DATABASE_ID }}",
+        "${{ secrets.CF_ACCOUNT_ID }}",
+        "${{ secrets.D1_DATABASE_ID }}",
     ):
         assert expr in text
     for line in text.splitlines():
