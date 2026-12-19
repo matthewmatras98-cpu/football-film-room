@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-12T16:07:02Z",
-    "home_spread": -14.5,
+    "ts": "2026-12-18T01:00:21Z",
+    "home_spread": -13.5,
     "total": 42.5,
-    "n_books": 6
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,31 @@
       "home_spread": -14.5,
       "total": 42.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-18T00:15:02Z",
+      "home_spread": -13.5,
+      "total": 42.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-18T01:00:21Z",
+      "home_spread": -13.5,
+      "total": 42.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-17T17:11:11Z",
+  "generated_at": "2026-12-19T15:48:43Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,8 +346,82 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Aaron Banks",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Brandon Cisse",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Collin Oliver",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Calf"
+        },
+        {
+          "player": "Kamal Hadden",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Karl Brooks",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Skyy Moore",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Rib"
+        },
+        {
+          "player": "Warren Brinson",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Groin"
+        }
+      ],
+      "away": [
+        {
+          "player": "Dante Trader Jr.",
+          "position": "S",
+          "status": "Doubtful",
+          "detail": "Groin"
+        },
+        {
+          "player": "Malik Willis",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Ollie Gordon II",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Trey Moore",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Zayne Anderson",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Neck"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -345,18 +432,18 @@
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
       "wind_mph": {
-        "value": 12,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 4,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
-      "summary": "Mostly Sunny"
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {

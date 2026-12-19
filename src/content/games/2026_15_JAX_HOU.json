@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-12T16:07:02Z",
-    "home_spread": 1,
-    "total": 47.5,
-    "n_books": 6
+    "ts": "2026-12-18T01:00:21Z",
+    "home_spread": -3,
+    "total": 41.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,31 @@
       "home_spread": 1,
       "total": 47.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-18T00:15:02Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-18T01:00:21Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-17T17:11:11Z",
+  "generated_at": "2026-12-19T15:48:43Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,30 +346,98 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Aireontae Ersery",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Christian Barmore",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Ed Ingram",
+          "position": "G",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Henry To'oTo'o",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Hand"
+        },
+        {
+          "player": "Jake Hansen",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Logan Hall",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Marlin Klein",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Trent Brown",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Finger"
+        }
+      ],
+      "away": [
+        {
+          "player": "Jalen McLeod",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Kaevon Merriweather",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Trevor Lawrence",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Concussion"
+        }
+      ]
     },
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 60,
+        "value": 64,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
       "wind_mph": {
-        "value": 5,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 34,
+        "value": 27,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
-      "summary": "Chance Rain Showers"
+      "summary": "Chance Showers And Thunderstorms"
     },
     "story_prompts": [
       {

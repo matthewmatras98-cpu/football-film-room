@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-12T16:07:02Z",
+    "ts": "2026-12-18T01:00:21Z",
     "home_spread": -3,
-    "total": 41,
-    "n_books": 6
+    "total": 41.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,31 @@
       "home_spread": -3,
       "total": 41,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-18T00:15:02Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-18T01:00:21Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-17T17:11:11Z",
+  "generated_at": "2026-12-19T15:48:43Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,13 +346,51 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Darnell Mooney",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Francis Mauigoa",
+          "position": "T",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Korie Black",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Groin"
+        }
+      ],
+      "away": [
+        {
+          "player": "Denzel Boston",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Mike Hall Jr.",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Quinshon Judkins",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Concussion"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 41,
+        "value": 40,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
@@ -351,12 +402,12 @@
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 4,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
       },
-      "summary": "Mostly Sunny"
+      "summary": "Sunny"
     },
     "story_prompts": [
       {

@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-12T16:07:02Z",
-    "home_spread": -2,
-    "total": 52,
-    "n_books": 6
+    "ts": "2026-12-18T01:00:21Z",
+    "home_spread": -3,
+    "total": 56.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,31 @@
       "home_spread": -2,
       "total": 52,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-18T00:15:02Z",
+      "home_spread": -3,
+      "total": 56.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-18T01:00:21Z",
+      "home_spread": -3,
+      "total": 56.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-17T17:11:11Z",
+  "generated_at": "2026-12-19T15:48:43Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,13 +346,69 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Greg Rousseau",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Keleki Latu",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Thumb"
+        }
+      ],
+      "away": [
+        {
+          "player": "Austin Booker",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Oblique"
+        },
+        {
+          "player": "Cam Lewis",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Clark Phillips III",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Coby Bryant",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Colston Loveland",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Hayden Large",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Abdomen"
+        },
+        {
+          "player": "Ozzy Trapilo",
+          "position": "T",
+          "status": "Out",
+          "detail": "Foot"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 30,
+        "value": 29,
         "source": "nws",
         "sample": null,
         "range": "2026-12-19T20:00:00-05:00/2026-12-19T21:00:00-05:00"
@@ -351,7 +420,7 @@
         "range": "2026-12-19T20:00:00-05:00/2026-12-19T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 21,
+        "value": 17,
         "source": "nws",
         "sample": null,
         "range": "2026-12-19T20:00:00-05:00/2026-12-19T21:00:00-05:00"

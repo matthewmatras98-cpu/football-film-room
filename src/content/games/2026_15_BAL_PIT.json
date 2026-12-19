@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-12T16:07:02Z",
-    "home_spread": -3,
-    "total": 40.5,
-    "n_books": 6
+    "ts": "2026-12-18T01:00:21Z",
+    "home_spread": -2.5,
+    "total": 39.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,31 @@
       "home_spread": -3,
       "total": 40.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-18T00:15:02Z",
+      "home_spread": -2.5,
+      "total": 39.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-18T01:00:21Z",
+      "home_spread": -2.5,
+      "total": 39.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-17T17:11:11Z",
+  "generated_at": "2026-12-19T15:48:43Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,30 +346,98 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Chris Boswell",
+          "position": "K",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Donte Kent",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jack Sawyer",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Sean Murphy-Bunting",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Quadricep"
+        }
+      ],
+      "away": [
+        {
+          "player": "Bilhal Kone",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Devontez Walker",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Keyon Martin",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Mike Green",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Nate Wiggins",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Trey Hendrickson",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Tyler Loop",
+          "position": "K",
+          "status": "Questionable",
+          "detail": "Groin"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 40,
+        "value": 42,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 17,
+        "value": 14,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 23,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
       },
-      "summary": "Slight Chance Light Rain"
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {

@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-12T16:07:02Z",
+    "ts": "2026-12-18T01:00:21Z",
     "home_spread": 3.5,
-    "total": 51.5,
-    "n_books": 6
+    "total": 56,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -29,18 +29,31 @@
       "home_spread": 3.5,
       "total": 51.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-18T00:15:02Z",
+      "home_spread": 3.5,
+      "total": 56,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-18T01:00:21Z",
+      "home_spread": 3.5,
+      "total": 56,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-17T17:11:11Z",
+  "generated_at": "2026-12-19T15:48:43Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -333,13 +346,69 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Damien Lewis",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Darren Waller",
+          "position": "TE",
+          "status": "Doubtful",
+          "detail": "Knee"
+        },
+        {
+          "player": "Devin Lloyd",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Groin"
+        },
+        {
+          "player": "Feleipe Franks",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Wrist"
+        },
+        {
+          "player": "Ikem Ekwonu",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jaycee Horn",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Patrick Jones II",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ],
+      "away": [
+        {
+          "player": "Oren Burks",
+          "position": "LB",
+          "status": "Doubtful",
+          "detail": "Groin"
+        },
+        {
+          "player": "Samaje Perine",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Hip"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 52,
+        "value": 50,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T13:00:00-05:00/2026-12-20T14:00:00-05:00"
