@@ -18,9 +18,9 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-18T01:00:21Z",
-    "home_spread": -3,
-    "total": 41.5,
+    "ts": "2026-12-20T01:05:01Z",
+    "home_spread": -4,
+    "total": 40,
     "n_books": 9
   },
   "line_history": [
@@ -41,9 +41,33 @@
       "home_spread": -3,
       "total": 41.5,
       "n_books": 9
+    },
+    {
+      "ts": "2026-12-19T21:00:01Z",
+      "home_spread": -4,
+      "total": 40,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-19T21:45:02Z",
+      "home_spread": -4,
+      "total": 40,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-20T00:20:01Z",
+      "home_spread": -4,
+      "total": 40,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-20T01:05:01Z",
+      "home_spread": -4,
+      "total": 40,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-19T15:48:43Z",
+  "generated_at": "2026-12-20T16:03:39Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
@@ -420,7 +444,7 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 64,
+        "value": 63,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
@@ -432,12 +456,12 @@
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 27,
+        "value": 35,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"
       },
-      "summary": "Chance Showers And Thunderstorms"
+      "summary": "Chance Rain Showers"
     },
     "story_prompts": [
       {

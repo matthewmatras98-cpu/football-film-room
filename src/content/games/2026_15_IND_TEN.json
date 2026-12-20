@@ -18,7 +18,7 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-18T01:00:21Z",
+    "ts": "2026-12-20T01:05:01Z",
     "home_spread": 1,
     "total": 48,
     "n_books": 9
@@ -41,9 +41,33 @@
       "home_spread": 1,
       "total": 48,
       "n_books": 9
+    },
+    {
+      "ts": "2026-12-19T21:00:01Z",
+      "home_spread": 1,
+      "total": 48,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-19T21:45:02Z",
+      "home_spread": 1,
+      "total": 48,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-20T00:20:01Z",
+      "home_spread": 1,
+      "total": 48,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-20T01:05:01Z",
+      "home_spread": 1,
+      "total": 48,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-19T15:48:43Z",
+  "generated_at": "2026-12-20T16:03:39Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
@@ -404,18 +428,6 @@
           "detail": "Illness"
         },
         {
-          "player": "Justin Walley",
-          "position": "CB",
-          "status": "Questionable",
-          "detail": "Hip"
-        },
-        {
-          "player": "Micheal Clemons",
-          "position": "DE",
-          "status": "Questionable",
-          "detail": "Toe"
-        },
-        {
           "player": "Will Mallory",
           "position": "TE",
           "status": "Out",
@@ -426,7 +438,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 54,
+        "value": 55,
         "source": "nws",
         "sample": null,
         "range": "2026-12-20T12:00:00-06:00/2026-12-20T13:00:00-06:00"

@@ -18,10 +18,10 @@
     "n_books": 8
   },
   "line_latest": {
-    "ts": "2026-12-18T01:00:21Z",
+    "ts": "2026-12-19T21:45:02Z",
     "home_spread": -5,
     "total": 40.5,
-    "n_books": 8
+    "n_books": 5
   },
   "line_history": [
     {
@@ -35,9 +35,21 @@
       "home_spread": -5,
       "total": 40.5,
       "n_books": 8
+    },
+    {
+      "ts": "2026-12-19T21:00:01Z",
+      "home_spread": -5,
+      "total": 40.5,
+      "n_books": 5
+    },
+    {
+      "ts": "2026-12-19T21:45:02Z",
+      "home_spread": -5,
+      "total": 40.5,
+      "n_books": 5
     }
   ],
-  "generated_at": "2026-12-19T15:48:43Z",
+  "generated_at": "2026-12-20T16:03:39Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
@@ -345,24 +357,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 46,
+        "value": 45,
         "source": "nws",
         "sample": null,
         "range": "2026-12-25T17:00:00-08:00/2026-12-25T18:00:00-08:00"
       },
       "wind_mph": {
-        "value": 9,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-25T17:00:00-08:00/2026-12-25T18:00:00-08:00"
       },
       "precip_prob_pct": {
-        "value": 63,
+        "value": 29,
         "source": "nws",
         "sample": null,
         "range": "2026-12-25T17:00:00-08:00/2026-12-25T18:00:00-08:00"
       },
-      "summary": "Light Rain Likely"
+      "summary": "Chance Light Rain"
     },
     "story_prompts": [
       {

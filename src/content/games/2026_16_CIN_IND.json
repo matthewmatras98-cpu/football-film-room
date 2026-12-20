@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-18T01:00:21Z",
+    "ts": "2026-12-20T01:05:01Z",
     "home_spread": 7.5,
-    "total": 51,
-    "n_books": 6
+    "total": 51.5,
+    "n_books": 7
   },
   "line_history": [
     {
@@ -35,15 +35,40 @@
       "home_spread": 7.5,
       "total": 51,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-19T21:00:01Z",
+      "home_spread": 7.5,
+      "total": 51.5,
+      "n_books": 7
+    },
+    {
+      "ts": "2026-12-19T21:45:02Z",
+      "home_spread": 7.5,
+      "total": 51.5,
+      "n_books": 7
+    },
+    {
+      "ts": "2026-12-20T00:20:01Z",
+      "home_spread": 7.5,
+      "total": 51.5,
+      "n_books": 7
+    },
+    {
+      "ts": "2026-12-20T01:05:01Z",
+      "home_spread": 7.5,
+      "total": 51.5,
+      "n_books": 7
     }
   ],
-  "generated_at": "2026-12-19T15:48:43Z",
+  "generated_at": "2026-12-20T16:03:39Z",
   "data_through_week": 14,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
     "ngs_via_nflverse",
-    "odds_api"
+    "odds_api",
+    "nws"
   ],
   "injuries_status": "pending",
   "sections": {
@@ -344,24 +369,24 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": null,
+        "value": 45,
         "source": "nws",
         "sample": null,
-        "range": null
+        "range": "2026-12-26T16:00:00-05:00/2026-12-26T17:00:00-05:00"
       },
       "wind_mph": {
-        "value": null,
+        "value": 8,
         "source": "nws",
         "sample": null,
-        "range": null
+        "range": "2026-12-26T16:00:00-05:00/2026-12-26T17:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": null,
+        "value": 8,
         "source": "nws",
         "sample": null,
-        "range": null
+        "range": "2026-12-26T16:00:00-05:00/2026-12-26T17:00:00-05:00"
       },
-      "summary": null
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {
