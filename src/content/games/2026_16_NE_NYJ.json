@@ -85,7 +85,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-22T19:53:41Z",
+  "generated_at": "2026-12-24T17:39:44Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
@@ -149,15 +149,15 @@
           "range": "2026 wk12–15"
         },
         "def_epa_season": {
-          "value": 0.008095,
+          "value": 0.007662,
           "source": "nflverse_pbp",
-          "sample": 891,
+          "sample": 890,
           "range": "2026 wk1–15"
         },
         "def_epa_l4": {
-          "value": -0.095916,
+          "value": -0.097776,
           "source": "nflverse_pbp",
-          "sample": 264,
+          "sample": 263,
           "range": "2026 wk12–15"
         },
         "off_sr_season": {
@@ -167,9 +167,9 @@
           "range": "2026 wk1–15"
         },
         "def_sr_season": {
-          "value": 0.438833,
+          "value": 0.438202,
           "source": "nflverse_pbp",
-          "sample": 891,
+          "sample": 890,
           "range": "2026 wk1–15"
         }
       }
@@ -227,9 +227,9 @@
           "range": "2026 wk1–15"
         },
         "explosive_rate_allowed": {
-          "value": 0.090909,
+          "value": 0.091011,
           "source": "nflverse_pbp",
-          "sample": 891,
+          "sample": 890,
           "range": "2026 wk1–15"
         }
       }
@@ -393,24 +393,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 48,
+        "value": 49,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 5,
+        "value": 2,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 15,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Slight Chance Light Rain"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {

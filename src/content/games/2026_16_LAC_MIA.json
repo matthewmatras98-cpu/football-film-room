@@ -85,7 +85,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-22T19:53:41Z",
+  "generated_at": "2026-12-24T17:39:44Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
@@ -393,24 +393,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 77,
+        "value": 78,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 9,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 25,
+        "value": 62,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Chance Rain Showers"
+      "summary": "Showers And Thunderstorms Likely"
     },
     "story_prompts": [
       {

@@ -85,7 +85,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-22T19:53:41Z",
+  "generated_at": "2026-12-24T17:39:44Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
@@ -393,7 +393,7 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 49,
+        "value": 48,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
@@ -405,12 +405,12 @@
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 24,
+        "value": 13,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Slight Chance Rain Showers"
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {

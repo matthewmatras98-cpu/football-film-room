@@ -85,7 +85,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-22T19:53:41Z",
+  "generated_at": "2026-12-24T17:39:44Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
@@ -99,15 +99,15 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.089705,
+          "value": 0.089364,
           "source": "nflverse_pbp",
-          "sample": 890,
+          "sample": 889,
           "range": "2026 wk1–15"
         },
         "off_epa_l4": {
-          "value": -0.012309,
+          "value": -0.013912,
           "source": "nflverse_pbp",
-          "sample": 254,
+          "sample": 253,
           "range": "2026 wk12–15"
         },
         "def_epa_season": {
@@ -123,9 +123,9 @@
           "range": "2026 wk12–15"
         },
         "off_sr_season": {
-          "value": 0.480899,
+          "value": 0.480315,
           "source": "nflverse_pbp",
-          "sample": 890,
+          "sample": 889,
           "range": "2026 wk1–15"
         },
         "def_sr_season": {
@@ -207,9 +207,9 @@
     "explosives": {
       "home": {
         "explosive_rate_for": {
-          "value": 0.094488,
+          "value": 0.094595,
           "source": "nflverse_pbp",
-          "sample": 889,
+          "sample": 888,
           "range": "2026 wk1–15"
         },
         "explosive_rate_allowed": {
@@ -393,7 +393,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 45,
+        "value": 49,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T15:00:00-06:00/2026-12-27T16:00:00-06:00"
@@ -415,7 +415,7 @@
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "SF is 0.18233 and KC is 0.089705 over 2026 wk1–15."
+        "body": "SF is 0.18233 and KC is 0.089364 over 2026 wk1–15."
       },
       {
         "title": "Neutral early-down pass rate",
