@@ -8,7 +8,7 @@
   "away": "BUF",
   "venue": "Empower Field at Mile High",
   "roof": "outdoors",
-  "surface": "grass",
+  "surface": null,
   "home_rest": 5,
   "away_rest": 6,
   "line_open": {
@@ -18,10 +18,10 @@
     "n_books": 8
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": 3.5,
-    "total": 49.5,
-    "n_books": 6
+    "ts": "2026-12-25T21:21:10Z",
+    "home_spread": 3,
+    "total": 53,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,48 @@
       "home_spread": 3.5,
       "total": 49.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 3,
+      "total": 52.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 3,
+      "total": 52.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": 3,
+      "total": 52.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": 3,
+      "total": 53,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": 3,
+      "total": 53,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,30 +417,86 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Alex Singleton",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Jonathon Cooper",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Malcolm Roach",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Illness"
+        },
+        {
+          "player": "Mike McGlinchey",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Ankle"
+        }
+      ],
+      "away": [
+        {
+          "player": "Greg Gaines",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Greg Rousseau",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Keleki Latu",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Thumb"
+        },
+        {
+          "player": "Landon Jackson",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Zane Durant",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Neck"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 54,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-25T14:00:00-07:00/2026-12-25T15:00:00-07:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 2,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-25T14:00:00-07:00/2026-12-25T15:00:00-07:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-25T14:00:00-07:00/2026-12-25T15:00:00-07:00"
+        "range": null
       },
-      "summary": "Partly Sunny"
+      "summary": null
     },
     "story_prompts": [
       {

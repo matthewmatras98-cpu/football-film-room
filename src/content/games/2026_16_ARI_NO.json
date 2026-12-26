@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": -4,
-    "total": 44.5,
-    "n_books": 4
+    "ts": "2026-12-26T01:00:01Z",
+    "home_spread": -6.5,
+    "total": 45,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,17 +83,60 @@
       "home_spread": -4,
       "total": 44.5,
       "n_books": 4
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": -6.5,
+      "total": 44.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": -6.5,
+      "total": 44.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": -6.5,
+      "total": 44.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": -6.5,
+      "total": 44.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": -6.5,
+      "total": 45,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": -6.5,
+      "total": 45,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": -6.5,
+      "total": 45,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -386,8 +429,64 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Anfernee Jennings",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Barion Brown",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Martin Emerson",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Shin"
+        },
+        {
+          "player": "Tyler Shough",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Andrew Wingard",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Karson Sharar",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Ke'Shawn Williams",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Kedon Slovis",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Chest"
+        },
+        {
+          "player": "Wydett Williams Jr.",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Knee"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",

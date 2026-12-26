@@ -8,7 +8,7 @@
   "away": "GB",
   "venue": "Soldier Field",
   "roof": "outdoors",
-  "surface": "grass",
+  "surface": null,
   "home_rest": 6,
   "away_rest": 5,
   "line_open": {
@@ -18,10 +18,10 @@
     "n_books": 8
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": -4.5,
-    "total": 48,
-    "n_books": 6
+    "ts": "2026-12-25T17:45:20Z",
+    "home_spread": -3,
+    "total": 47.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,42 @@
       "home_spread": -4.5,
       "total": 48,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": -3.5,
+      "total": 48,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": -3.5,
+      "total": 48,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": -3,
+      "total": 47.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": -3,
+      "total": 47.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,30 +411,98 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Buddy Johnson",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Clark Phillips III",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Coby Bryant",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dillon Thieneman",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Elijah Hicks",
+          "position": "S",
+          "status": "Out",
+          "detail": "Toe"
+        },
+        {
+          "player": "Kyler Gordon",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Zavier Scott",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Thumb"
+        }
+      ],
+      "away": [
+        {
+          "player": "Brandon Cisse",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Collin Oliver",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Calf"
+        },
+        {
+          "player": "Kamal Hadden",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Warren Brinson",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Groin"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 30,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-25T12:00:00-06:00/2026-12-25T13:00:00-06:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 20,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-25T12:00:00-06:00/2026-12-25T13:00:00-06:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-25T12:00:00-06:00/2026-12-25T13:00:00-06:00"
+        "range": null
       },
-      "summary": "Sunny"
+      "summary": null
     },
     "story_prompts": [
       {

@@ -9,8 +9,8 @@
   "venue": "Lucas Oil Stadium",
   "roof": "retractable",
   "surface": "fieldturf",
-  "home_rest": 7,
-  "away_rest": 7,
+  "home_rest": 6,
+  "away_rest": 6,
   "line_open": {
     "ts": "2026-12-18T00:15:02Z",
     "home_spread": 7.5,
@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": 7,
-    "total": 53,
-    "n_books": 6
+    "ts": "2026-12-26T01:00:01Z",
+    "home_spread": 8.5,
+    "total": 54,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,61 @@
       "home_spread": 7,
       "total": 53,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 7.5,
+      "total": 53.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 7.5,
+      "total": 54,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": 8,
+      "total": 54,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": 8.5,
+      "total": 54,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": 8.5,
+      "total": 54,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": 8.5,
+      "total": 54,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": 8.5,
+      "total": 54,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,25 +430,75 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Justin Walley",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        }
+      ],
+      "away": [
+        {
+          "player": "Cedric Johnson",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Chase Brown",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Colbie Young",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Ribs"
+        },
+        {
+          "player": "Jonathan Allen",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Not injury related - resting player"
+        },
+        {
+          "player": "Kyle Dugger",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Oren Burks",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Swayze Bozeman",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Neck"
+        }
+      ]
     },
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 47,
+        "value": 45,
         "source": "nws",
         "sample": null,
         "range": "2026-12-26T16:00:00-05:00/2026-12-26T17:00:00-05:00"
       },
       "wind_mph": {
-        "value": 9,
+        "value": 7,
         "source": "nws",
         "sample": null,
         "range": "2026-12-26T16:00:00-05:00/2026-12-26T17:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 3,
+        "value": 1,
         "source": "nws",
         "sample": null,
         "range": "2026-12-26T16:00:00-05:00/2026-12-26T17:00:00-05:00"

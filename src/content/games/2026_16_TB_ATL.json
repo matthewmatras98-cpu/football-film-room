@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": 2.5,
-    "total": 42.5,
-    "n_books": 6
+    "ts": "2026-12-26T01:00:01Z",
+    "home_spread": 3,
+    "total": 41.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,61 @@
       "home_spread": 2.5,
       "total": 42.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 3,
+      "total": 42.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 3,
+      "total": 42.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": 3,
+      "total": 42.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": 3,
+      "total": 42.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": 3,
+      "total": 42,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": 3,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": 3,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,30 +430,80 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Bijan Robinson",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Billy Bowman Jr.",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "C.J. Henderson",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Drake London",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Concussion"
+        }
+      ],
+      "away": [
+        {
+          "player": "Alex Anzalone",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Antoine Winfield Jr.",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Bucky Irving",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Justin Skule",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Calf"
+        }
+      ]
     },
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 48,
+        "value": 44,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 10,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 13,
+        "value": 29,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Partly Sunny"
+      "summary": "Chance Rain Showers"
     },
     "story_prompts": [
       {

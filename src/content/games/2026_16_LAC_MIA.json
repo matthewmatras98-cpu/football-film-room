@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
+    "ts": "2026-12-26T01:00:01Z",
     "home_spread": 4,
     "total": 41.5,
-    "n_books": 6
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,61 @@
       "home_spread": 4,
       "total": 41.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": 4,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,30 +430,98 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Jalen Reagor",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Groin"
+        },
+        {
+          "player": "Jonah Savaiinaea",
+          "position": "G",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Julius Brents",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Trey Moore",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Zayne Anderson",
+          "position": "S",
+          "status": "Out",
+          "detail": "Neck"
+        }
+      ],
+      "away": [
+        {
+          "player": "Daiyan Henley",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "David Njoku",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Isaiah World",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Kimani Vidal",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "R.J. Mickens",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Shin"
+        },
+        {
+          "player": "Tre Harris",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Back"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 78,
+        "value": 77,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 6,
+        "value": 3,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 62,
+        "value": 14,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Showers And Thunderstorms Likely"
+      "summary": "Mostly Sunny"
     },
     "story_prompts": [
       {

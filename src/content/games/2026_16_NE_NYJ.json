@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
+    "ts": "2026-12-26T01:00:01Z",
     "home_spread": -3,
-    "total": 40.5,
-    "n_books": 6
+    "total": 41,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,61 @@
       "home_spread": -3,
       "total": 40.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": -2.5,
+      "total": 41,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": -2.5,
+      "total": 41,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": -2.5,
+      "total": 41,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": -2.5,
+      "total": 41,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": -3,
+      "total": 41,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": -3,
+      "total": 41,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": -3,
+      "total": 41,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,13 +430,75 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Anez Cooper",
+          "position": "G",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "David Bailey",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Dylan Parham",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jeremy Ruckert",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Tyler Baron",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Drake Maye",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Fibula"
+        },
+        {
+          "player": "Reggie Gilliam",
+          "position": "FB",
+          "status": "Out",
+          "detail": "Wrist"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Tommy DeVito",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Chest"
+        },
+        {
+          "player": "TreVeyon Henderson",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Illness"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 49,
+        "value": 47,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
@@ -405,12 +510,12 @@
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 6,
+        "value": 1,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Mostly Cloudy"
+      "summary": "Cloudy"
     },
     "story_prompts": [
       {

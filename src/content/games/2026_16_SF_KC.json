@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
+    "ts": "2026-12-26T01:00:01Z",
     "home_spread": 2.5,
-    "total": 48.5,
-    "n_books": 6
+    "total": 47,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,61 @@
       "home_spread": 2.5,
       "total": 48.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 3,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 3,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": 3,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": 3,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": 3,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": 2.5,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": 2.5,
+      "total": 47,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,19 +430,75 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Creed Humphrey",
+          "position": "C",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Felix Anudike-Uzomah",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Omarr Norman-Lott",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Deebo Samuel Sr.",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Deommodore Lenoir",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dominick Puni",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dre Greenlaw",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Isaac Guerendo",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Pectoral"
+        },
+        {
+          "player": "Mike Evans",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Achilles"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 49,
+        "value": 46,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T15:00:00-06:00/2026-12-27T16:00:00-06:00"
       },
       "wind_mph": {
-        "value": 5,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T15:00:00-06:00/2026-12-27T16:00:00-06:00"

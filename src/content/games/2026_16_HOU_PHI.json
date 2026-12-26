@@ -8,7 +8,7 @@
   "away": "HOU",
   "venue": "Lincoln Financial Field",
   "roof": "outdoors",
-  "surface": "grass",
+  "surface": null,
   "home_rest": 5,
   "away_rest": 4,
   "line_open": {
@@ -18,10 +18,10 @@
     "n_books": 8
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": 7.5,
-    "total": 37,
-    "n_books": 6
+    "ts": "2026-12-25T01:00:24Z",
+    "home_spread": 6.5,
+    "total": 35.5,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -71,17 +71,28 @@
       "home_spread": 7.5,
       "total": 37,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 6.5,
+      "total": 35.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 6.5,
+      "total": 35.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
     "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
   "injuries_status": "reported",
   "sections": {
@@ -468,24 +479,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 57,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-24T20:00:00-05:00/2026-12-24T21:00:00-05:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 10,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-24T20:00:00-05:00/2026-12-24T21:00:00-05:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 100,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-24T20:00:00-05:00/2026-12-24T21:00:00-05:00"
+        "range": null
       },
-      "summary": "Light Rain"
+      "summary": null
     },
     "story_prompts": [
       {

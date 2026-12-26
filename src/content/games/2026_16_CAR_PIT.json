@@ -18,10 +18,10 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-21T01:05:02Z",
-    "home_spread": 2,
-    "total": 43.5,
-    "n_books": 6
+    "ts": "2026-12-26T01:00:01Z",
+    "home_spread": 3,
+    "total": 43,
+    "n_books": 9
   },
   "line_history": [
     {
@@ -83,18 +83,61 @@
       "home_spread": 2,
       "total": 43.5,
       "n_books": 6
+    },
+    {
+      "ts": "2026-12-25T00:15:02Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T01:00:24Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:00:02Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T17:45:20Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-25T21:21:10Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T00:15:02Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T01:00:01Z",
+      "home_spread": 3,
+      "total": 43,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-24T17:39:44Z",
+  "generated_at": "2026-12-26T16:48:53Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,13 +430,87 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Chris Boswell",
+          "position": "K",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Donte Kent",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Mason McCormick",
+          "position": "G",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Mason Rudolph",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Nick Herbig",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ribs"
+        },
+        {
+          "player": "Pat Freiermuth",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Sean Murphy-Bunting",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Quadricep"
+        }
+      ],
+      "away": [
+        {
+          "player": "Darren Waller",
+          "position": "TE",
+          "status": "Doubtful",
+          "detail": "Knee"
+        },
+        {
+          "player": "Ikem Ekwonu",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jalen Coker",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Jaycee Horn",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Patrick Jones II",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 43,
+        "value": 46,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
@@ -405,12 +522,12 @@
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 35,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
-      "summary": "Chance Light Rain"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {
