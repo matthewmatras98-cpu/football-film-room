@@ -18,7 +18,7 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-26T01:00:01Z",
+    "ts": "2026-12-27T00:45:13Z",
     "home_spread": -6,
     "total": 50,
     "n_books": 9
@@ -125,17 +125,36 @@
       "home_spread": -6,
       "total": 50,
       "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T21:18:13Z",
+      "home_spread": -6,
+      "total": 50,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:00:02Z",
+      "home_spread": -6,
+      "total": 50,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:45:13Z",
+      "home_spread": -6,
+      "total": 50,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-26T16:48:53Z",
+  "generated_at": "2026-12-27T17:20:26Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -428,8 +447,82 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Amon-Ra St. Brown",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Ribs"
+        },
+        {
+          "player": "Blake Miller",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Devin Cochran",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Giovanni Manu",
+          "position": "T",
+          "status": "Out",
+          "detail": "Achilles"
+        },
+        {
+          "player": "Isiah Pacheco",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Thomas Harper",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Trevor Nowaske",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Illness"
+        },
+        {
+          "player": "Tyler Lacy",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Darnell Mooney",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Deonte Banks",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Jon Runyan",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Paulson Adebo",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Shoulder"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",

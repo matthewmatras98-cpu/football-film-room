@@ -8,7 +8,7 @@
   "away": "WAS",
   "venue": "U.S. Bank Stadium",
   "roof": "dome",
-  "surface": "sportturf",
+  "surface": null,
   "home_rest": 6,
   "away_rest": 6,
   "line_open": {
@@ -18,9 +18,9 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-26T01:00:01Z",
+    "ts": "2026-12-27T00:45:13Z",
     "home_spread": -7,
-    "total": 43,
+    "total": 41.5,
     "n_books": 9
   },
   "line_history": [
@@ -125,9 +125,27 @@
       "home_spread": -7,
       "total": 43,
       "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T21:18:13Z",
+      "home_spread": -7,
+      "total": 42,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:00:02Z",
+      "home_spread": -7,
+      "total": 42,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:45:13Z",
+      "home_spread": -7,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-26T16:48:53Z",
+  "generated_at": "2026-12-27T17:20:26Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",

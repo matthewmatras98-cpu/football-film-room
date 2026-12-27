@@ -18,9 +18,9 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-26T01:00:01Z",
+    "ts": "2026-12-27T00:45:13Z",
     "home_spread": -3,
-    "total": 41,
+    "total": 41.5,
     "n_books": 9
   },
   "line_history": [
@@ -125,9 +125,27 @@
       "home_spread": -3,
       "total": 41,
       "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T21:18:13Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:00:02Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:45:13Z",
+      "home_spread": -3,
+      "total": 41.5,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-26T16:48:53Z",
+  "generated_at": "2026-12-27T17:20:26Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
@@ -438,6 +456,12 @@
           "detail": "Quadricep"
         },
         {
+          "player": "Jaylinn Hawkins",
+          "position": "S",
+          "status": "Out",
+          "detail": "Back"
+        },
+        {
           "player": "Keondre Jackson",
           "position": "S",
           "status": "Questionable",
@@ -482,12 +506,6 @@
           "detail": "Concussion"
         },
         {
-          "player": "Quincy Williams",
-          "position": "LB",
-          "status": "Questionable",
-          "detail": "Concussion"
-        },
-        {
           "player": "Tyson Campbell",
           "position": "CB",
           "status": "Out",
@@ -504,19 +522,19 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 45,
+        "value": 44,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 5,
+        "value": 3,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T13:00:00-05:00/2026-12-27T14:00:00-05:00"

@@ -18,7 +18,7 @@
     "n_books": 7
   },
   "line_latest": {
-    "ts": "2026-12-26T01:00:01Z",
+    "ts": "2026-12-27T00:45:13Z",
     "home_spread": 7.5,
     "total": 45.5,
     "n_books": 7
@@ -65,9 +65,27 @@
       "home_spread": 7.5,
       "total": 45.5,
       "n_books": 7
+    },
+    {
+      "ts": "2026-12-26T21:18:13Z",
+      "home_spread": 7.5,
+      "total": 45.5,
+      "n_books": 7
+    },
+    {
+      "ts": "2026-12-27T00:00:02Z",
+      "home_spread": 7.5,
+      "total": 45.5,
+      "n_books": 7
+    },
+    {
+      "ts": "2026-12-27T00:45:13Z",
+      "home_spread": 7.5,
+      "total": 45.5,
+      "n_books": 7
     }
   ],
-  "generated_at": "2026-12-26T16:48:53Z",
+  "generated_at": "2026-12-27T17:20:26Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",

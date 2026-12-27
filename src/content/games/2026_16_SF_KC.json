@@ -18,7 +18,7 @@
     "n_books": 6
   },
   "line_latest": {
-    "ts": "2026-12-26T01:00:01Z",
+    "ts": "2026-12-27T00:45:13Z",
     "home_spread": 2.5,
     "total": 47,
     "n_books": 9
@@ -125,9 +125,27 @@
       "home_spread": 2.5,
       "total": 47,
       "n_books": 9
+    },
+    {
+      "ts": "2026-12-26T21:18:13Z",
+      "home_spread": 2.5,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:00:02Z",
+      "home_spread": 2.5,
+      "total": 47,
+      "n_books": 9
+    },
+    {
+      "ts": "2026-12-27T00:45:13Z",
+      "home_spread": 2.5,
+      "total": 47,
+      "n_books": 9
     }
   ],
-  "generated_at": "2026-12-26T16:48:53Z",
+  "generated_at": "2026-12-27T17:20:26Z",
   "data_through_week": 15,
   "sources": [
     "nflverse_pbp",
@@ -492,7 +510,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 46,
+        "value": 47,
         "source": "nws",
         "sample": null,
         "range": "2026-12-27T15:00:00-06:00/2026-12-27T16:00:00-06:00"
@@ -509,7 +527,7 @@
         "sample": null,
         "range": "2026-12-27T15:00:00-06:00/2026-12-27T16:00:00-06:00"
       },
-      "summary": "Sunny"
+      "summary": "Mostly Sunny"
     },
     "story_prompts": [
       {
