@@ -45,8 +45,8 @@ jobs:
           NFLREADPY_CACHE: "off"
           NFLREADPY_CACHE_DURATION: "0"
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
-          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
         run: |
           set -euo pipefail
           uv run --frozen python -m football_pipeline refresh

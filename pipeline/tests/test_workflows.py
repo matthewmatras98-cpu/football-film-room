@@ -83,8 +83,8 @@ def test_odds_dispatch_reads_the_repo_and_does_not_push():
     for expr in (
         "${{ secrets.ODDS_API_KEY }}",
         "${{ secrets.CF_API_TOKEN }}",
-        "${{ vars.CF_ACCOUNT_ID }}",
-        "${{ vars.D1_DATABASE_ID }}",
+        "${{ secrets.CF_ACCOUNT_ID }}",
+        "${{ secrets.D1_DATABASE_ID }}",
     ):
         assert expr in text
 
@@ -102,8 +102,8 @@ def test_only_weekly_the_ledger_and_grade_only_push_and_they_use_the_helper():
     assert "data/lines" in weekly
     assert "grep -qx 'data/picks.csv'" not in weekly
     assert "${{ secrets.CF_API_TOKEN }}" in weekly
-    assert "${{ vars.CF_ACCOUNT_ID }}" in weekly
-    assert "${{ vars.D1_DATABASE_ID }}" in weekly
+    assert "${{ secrets.CF_ACCOUNT_ID }}" in weekly
+    assert "${{ secrets.D1_DATABASE_ID }}" in weekly
     assert "${{ secrets.ODDS_API_KEY }}" not in weekly
     assert "${{ secrets.ODDS_API_KEY }}" not in grade_only
 
