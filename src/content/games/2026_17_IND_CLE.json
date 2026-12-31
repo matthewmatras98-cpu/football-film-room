@@ -85,7 +85,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -117,7 +117,7 @@
           "range": "2026 wk1–16"
         },
         "def_epa_l4": {
-          "value": -0.021322,
+          "value": -0.021319,
           "source": "nflverse_pbp",
           "sample": 263,
           "range": "2026 wk13–16"
@@ -149,7 +149,7 @@
           "range": "2026 wk12–16"
         },
         "def_epa_season": {
-          "value": 0.030543,
+          "value": 0.030544,
           "source": "nflverse_pbp",
           "sample": 919,
           "range": "2026 wk1–16"
@@ -301,9 +301,9 @@
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
-          "value": 0.061914,
+          "value": 0.061798,
           "source": "nflverse_pbp",
-          "sample": 533,
+          "sample": 534,
           "range": "2026 wk1–16"
         }
       }
@@ -393,7 +393,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 41,
+        "value": 40,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
@@ -405,12 +405,12 @@
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 1,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
-      "summary": "Partly Sunny"
+      "summary": "Sunny"
     },
     "story_prompts": [
       {

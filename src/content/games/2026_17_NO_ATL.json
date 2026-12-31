@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -111,7 +111,7 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": -0.068128,
+          "value": -0.068125,
           "source": "nflverse_pbp",
           "sample": 929,
           "range": "2026 wk1–16"
@@ -149,19 +149,19 @@
       },
       "away": {
         "off_epa_season": {
-          "value": -0.00335,
+          "value": -0.003353,
           "source": "nflverse_pbp",
           "sample": 1012,
           "range": "2026 wk1–16"
         },
         "off_epa_l4": {
-          "value": 0.074301,
+          "value": 0.074288,
           "source": "nflverse_pbp",
           "sample": 256,
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.035467,
+          "value": 0.035462,
           "source": "nflverse_pbp",
           "sample": 977,
           "range": "2026 wk1–16"
@@ -195,7 +195,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 39.139344,
+          "value": 39.135246,
           "source": "nflverse_pbp",
           "sample": 244,
           "range": "2026 wk1–16"
@@ -209,7 +209,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 38.017483,
+          "value": 38.027972,
           "source": "nflverse_pbp",
           "sample": 286,
           "range": "2026 wk1–16"
@@ -271,7 +271,7 @@
       "away": {
         "player": "S.Rattler",
         "epa_per_db": {
-          "value": 0.077724,
+          "value": 0.077701,
           "source": "nflverse_pbp",
           "sample": 137,
           "range": "2026 wk1–16"
@@ -405,7 +405,7 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 53,
+        "value": 51,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
@@ -417,17 +417,17 @@
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 1,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
-      "summary": "Partly Sunny"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "NO is -0.00335 and ATL is -0.068128 over 2026 wk1–16."
+        "body": "NO is -0.003353 and ATL is -0.068125 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

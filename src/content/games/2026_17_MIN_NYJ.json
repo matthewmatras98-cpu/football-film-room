@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -111,7 +111,7 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.028074,
+          "value": 0.028073,
           "source": "nflverse_pbp",
           "sample": 956,
           "range": "2026 wk1–16"
@@ -123,7 +123,7 @@
           "range": "2026 wk12–16"
         },
         "def_epa_season": {
-          "value": 0.029543,
+          "value": 0.029536,
           "source": "nflverse_pbp",
           "sample": 939,
           "range": "2026 wk1–16"
@@ -149,7 +149,7 @@
       },
       "away": {
         "off_epa_season": {
-          "value": -0.055713,
+          "value": -0.055715,
           "source": "nflverse_pbp",
           "sample": 941,
           "range": "2026 wk1–16"
@@ -195,7 +195,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 38.588424,
+          "value": 38.553055,
           "source": "nflverse_pbp",
           "sample": 311,
           "range": "2026 wk1–16"
@@ -405,7 +405,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 40,
+        "value": 39,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
@@ -417,7 +417,7 @@
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 2,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
@@ -427,7 +427,7 @@
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "MIN is -0.055713 and NYJ is 0.028074 over 2026 wk1–16."
+        "body": "MIN is -0.055715 and NYJ is 0.028073 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

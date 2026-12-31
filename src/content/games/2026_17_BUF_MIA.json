@@ -85,7 +85,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -99,19 +99,19 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": -0.077294,
+          "value": -0.077292,
           "source": "nflverse_pbp",
           "sample": 906,
           "range": "2026 wk1–16"
         },
         "off_epa_l4": {
-          "value": -0.076017,
+          "value": -0.07601,
           "source": "nflverse_pbp",
           "sample": 230,
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.080216,
+          "value": 0.080215,
           "source": "nflverse_pbp",
           "sample": 933,
           "range": "2026 wk1–16"
@@ -149,19 +149,19 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.035921,
+          "value": 0.035922,
           "source": "nflverse_pbp",
           "sample": 977,
           "range": "2026 wk1–16"
         },
         "def_epa_l4": {
-          "value": 0.158421,
+          "value": 0.158423,
           "source": "nflverse_pbp",
           "sample": 265,
           "range": "2026 wk13–16"
         },
         "off_sr_season": {
-          "value": 0.484296,
+          "value": 0.483283,
           "source": "nflverse_pbp",
           "sample": 987,
           "range": "2026 wk1–16"
@@ -183,7 +183,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 40.62963,
+          "value": 40.646091,
           "source": "nflverse_pbp",
           "sample": 243,
           "range": "2026 wk1–16"
@@ -238,15 +238,15 @@
       "home": {
         "player": "M.Willis",
         "epa_per_db": {
-          "value": -0.107613,
+          "value": -0.107614,
           "source": "nflverse_pbp",
           "sample": 285,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": -4.696686,
+          "value": -5.021189,
           "source": "nflverse_pbp",
-          "sample": 241,
+          "sample": 243,
           "range": "2026 wk1–16"
         },
         "time_to_throw": {
@@ -259,7 +259,7 @@
       "away": {
         "player": "J.Allen",
         "epa_per_db": {
-          "value": 0.142043,
+          "value": 0.142034,
           "source": "nflverse_pbp",
           "sample": 489,
           "range": "2026 wk1–16"
@@ -393,29 +393,29 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 75,
+        "value": 72,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 9,
+        "value": 7,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 4,
+        "value": 1,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
-      "summary": "Mostly Sunny"
+      "summary": "Sunny"
     },
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "BUF is 0.126865 and MIA is -0.077294 over 2026 wk1–16."
+        "body": "BUF is 0.126865 and MIA is -0.077292 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

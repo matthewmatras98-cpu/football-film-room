@@ -85,21 +85,22 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.111879,
+          "value": 0.111859,
           "source": "nflverse_pbp",
           "sample": 947,
           "range": "2026 wk1–16"
@@ -183,7 +184,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 43.480645,
+          "value": 43.477419,
           "source": "nflverse_pbp",
           "sample": 310,
           "range": "2026 wk1–16"
@@ -238,13 +239,13 @@
       "home": {
         "player": "J.Burrow",
         "epa_per_db": {
-          "value": 0.172823,
+          "value": 0.172764,
           "source": "nflverse_pbp",
           "sample": 565,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 7.048874,
+          "value": 7.006303,
           "source": "nflverse_pbp",
           "sample": 519,
           "range": "2026 wk1–16"
@@ -387,13 +388,69 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Cedric Johnson",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Dalton Risner",
+          "position": "G",
+          "status": "Out",
+          "detail": "Illness"
+        },
+        {
+          "player": "Daxton Hill",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Shemar Stewart",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Swayze Bozeman",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Neck"
+        }
+      ],
+      "away": [
+        {
+          "player": "Chidobe Awuzie",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Neck"
+        },
+        {
+          "player": "Kyle Hamilton",
+          "position": "S",
+          "status": "Out",
+          "detail": "Groin"
+        },
+        {
+          "player": "Marlon Humphrey",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Stinger"
+        },
+        {
+          "player": "Ronnie Stanley",
+          "position": "T",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 36,
+        "value": 34,
         "source": "nws",
         "sample": null,
         "range": "2026-12-31T20:00:00-05:00/2026-12-31T21:00:00-05:00"
@@ -410,12 +467,12 @@
         "sample": null,
         "range": "2026-12-31T20:00:00-05:00/2026-12-31T21:00:00-05:00"
       },
-      "summary": "Mostly Clear"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "BAL is -0.015083 and CIN is 0.111879 over 2026 wk1–16."
+        "body": "BAL is -0.015083 and CIN is 0.111859 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

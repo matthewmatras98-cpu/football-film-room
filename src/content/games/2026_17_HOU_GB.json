@@ -79,7 +79,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -93,7 +93,7 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.051161,
+          "value": 0.051162,
           "source": "nflverse_pbp",
           "sample": 939,
           "range": "2026 wk1–16"
@@ -105,7 +105,7 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.000917,
+          "value": 0.000922,
           "source": "nflverse_pbp",
           "sample": 1003,
           "range": "2026 wk1–16"
@@ -232,7 +232,7 @@
       "home": {
         "player": "J.Love",
         "epa_per_db": {
-          "value": 0.122936,
+          "value": 0.122937,
           "source": "nflverse_pbp",
           "sample": 564,
           "range": "2026 wk1–16"
@@ -259,7 +259,7 @@
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 0.428925,
+          "value": 0.387669,
           "source": "nflverse_pbp",
           "sample": 517,
           "range": "2026 wk1–16"
@@ -387,29 +387,29 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 42,
+        "value": 43,
         "source": "nws",
         "sample": null,
         "range": "2027-01-04T19:00:00-06:00/2027-01-04T20:00:00-06:00"
       },
       "wind_mph": {
-        "value": 9,
+        "value": 10,
         "source": "nws",
         "sample": null,
         "range": "2027-01-04T19:00:00-06:00/2027-01-04T20:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 44,
+        "value": 47,
         "source": "nws",
         "sample": null,
         "range": "2027-01-04T19:00:00-06:00/2027-01-04T20:00:00-06:00"
       },
-      "summary": "Chance Rain And Snow"
+      "summary": "Chance Light Rain"
     },
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "HOU is 0.021239 and GB is 0.051161 over 2026 wk1–16."
+        "body": "HOU is 0.021239 and GB is 0.051162 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

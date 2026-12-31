@@ -79,7 +79,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -93,13 +93,13 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.053412,
+          "value": 0.053405,
           "source": "nflverse_pbp",
           "sample": 1041,
           "range": "2026 wk1–16"
         },
         "off_epa_l4": {
-          "value": 0.070331,
+          "value": 0.070332,
           "source": "nflverse_pbp",
           "sample": 258,
           "range": "2026 wk13–16"
@@ -131,7 +131,7 @@
       },
       "away": {
         "off_epa_season": {
-          "value": 0.108176,
+          "value": 0.108178,
           "source": "nflverse_pbp",
           "sample": 982,
           "range": "2026 wk1–16"
@@ -177,7 +177,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 36.921053,
+          "value": 36.911184,
           "source": "nflverse_pbp",
           "sample": 304,
           "range": "2026 wk1–16"
@@ -232,13 +232,13 @@
       "home": {
         "player": "C.Williams",
         "epa_per_db": {
-          "value": 0.09039,
+          "value": 0.090393,
           "source": "nflverse_pbp",
           "sample": 415,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 4.356747,
+          "value": 4.447133,
           "source": "nflverse_pbp",
           "sample": 352,
           "range": "2026 wk1–16"
@@ -253,7 +253,7 @@
       "away": {
         "player": "J.Goff",
         "epa_per_db": {
-          "value": 0.172865,
+          "value": 0.172855,
           "source": "nflverse_pbp",
           "sample": 517,
           "range": "2026 wk1–16"
@@ -393,23 +393,23 @@
         "range": "2027-01-03T15:00:00-06:00/2027-01-03T16:00:00-06:00"
       },
       "wind_mph": {
-        "value": 10,
+        "value": 15,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T15:00:00-06:00/2027-01-03T16:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 12,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T15:00:00-06:00/2027-01-03T16:00:00-06:00"
       },
-      "summary": "Mostly Cloudy"
+      "summary": "Partly Sunny"
     },
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "DET is 0.108176 and CHI is 0.053412 over 2026 wk1–16."
+        "body": "DET is 0.108178 and CHI is 0.053405 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

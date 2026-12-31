@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -111,7 +111,7 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": -0.022185,
+          "value": -0.022186,
           "source": "nflverse_pbp",
           "sample": 1002,
           "range": "2026 wk1–16"
@@ -250,7 +250,7 @@
       "home": {
         "player": "B.Mayfield",
         "epa_per_db": {
-          "value": -0.074769,
+          "value": -0.074771,
           "source": "nflverse_pbp",
           "sample": 394,
           "range": "2026 wk1–16"
@@ -277,7 +277,7 @@
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 0.354619,
+          "value": 0.397719,
           "source": "nflverse_pbp",
           "sample": 502,
           "range": "2026 wk1–16"
@@ -405,7 +405,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 70,
+        "value": 69,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
@@ -427,7 +427,7 @@
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "LA is 0.058196 and TB is -0.022185 over 2026 wk1–16."
+        "body": "LA is 0.058196 and TB is -0.022186 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",

@@ -97,7 +97,7 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -123,7 +123,7 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": -0.028453,
+          "value": -0.028451,
           "source": "nflverse_pbp",
           "sample": 978,
           "range": "2026 wk1–16"
@@ -195,7 +195,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 46.718631,
+          "value": 46.707224,
           "source": "nflverse_pbp",
           "sample": 263,
           "range": "2026 wk1–16"
@@ -233,7 +233,7 @@
       },
       "away": {
         "explosive_rate_for": {
-          "value": 0.06257,
+          "value": 0.061453,
           "source": "nflverse_pbp",
           "sample": 895,
           "range": "2026 wk1–16"
@@ -277,7 +277,7 @@
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": -2.406953,
+          "value": -2.14164,
           "source": "nflverse_pbp",
           "sample": 144,
           "range": "2026 wk1–16"
@@ -307,15 +307,15 @@
       },
       "away": {
         "sack_rate_for": {
-          "value": 0.058182,
+          "value": 0.058076,
           "source": "nflverse_pbp",
-          "sample": 550,
+          "sample": 551,
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
-          "value": 0.091743,
+          "value": 0.091575,
           "source": "nflverse_pbp",
-          "sample": 545,
+          "sample": 546,
           "range": "2026 wk1–16"
         }
       }
@@ -411,18 +411,18 @@
         "range": "2027-01-03T13:00:00-08:00/2027-01-03T14:00:00-08:00"
       },
       "wind_mph": {
-        "value": 18,
+        "value": 12,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-08:00/2027-01-03T14:00:00-08:00"
       },
       "precip_prob_pct": {
-        "value": 87,
+        "value": 92,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-08:00/2027-01-03T14:00:00-08:00"
       },
-      "summary": "Rain"
+      "summary": "Light Rain"
     },
     "story_prompts": [
       {
@@ -435,7 +435,7 @@
       },
       {
         "title": "Sack rate for",
-        "body": "PHI defense is 0.058182 and SF defense is 0.06 per opponent dropback."
+        "body": "PHI defense is 0.058076 and SF defense is 0.06 per opponent dropback."
       }
     ]
   }

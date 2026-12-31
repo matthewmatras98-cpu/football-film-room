@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -161,7 +161,7 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.017729,
+          "value": 0.017723,
           "source": "nflverse_pbp",
           "sample": 1010,
           "range": "2026 wk1–16"
@@ -250,15 +250,15 @@
       "home": {
         "player": "T.Lawrence",
         "epa_per_db": {
-          "value": 0.115559,
+          "value": 0.11556,
           "source": "nflverse_pbp",
           "sample": 449,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 1.072833,
+          "value": 0.917453,
           "source": "nflverse_pbp",
-          "sample": 415,
+          "sample": 416,
           "range": "2026 wk1–16"
         },
         "time_to_throw": {
@@ -271,13 +271,13 @@
       "away": {
         "player": "J.Daniels",
         "epa_per_db": {
-          "value": -0.016539,
+          "value": -0.016538,
           "source": "nflverse_pbp",
           "sample": 368,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 1.924049,
+          "value": 1.924689,
           "source": "nflverse_pbp",
           "sample": 320,
           "range": "2026 wk1–16"
@@ -307,9 +307,9 @@
       },
       "away": {
         "sack_rate_for": {
-          "value": 0.046358,
+          "value": 0.046281,
           "source": "nflverse_pbp",
-          "sample": 604,
+          "sample": 605,
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
@@ -405,13 +405,13 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 65,
+        "value": 66,
         "source": "nws",
         "sample": null,
         "range": "2027-01-02T16:00:00-05:00/2027-01-02T17:00:00-05:00"
       },
       "wind_mph": {
-        "value": 3,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2027-01-02T16:00:00-05:00/2027-01-02T17:00:00-05:00"
@@ -435,7 +435,7 @@
       },
       {
         "title": "Sack rate for",
-        "body": "WAS defense is 0.046358 and JAX defense is 0.049828 per opponent dropback."
+        "body": "WAS defense is 0.046281 and JAX defense is 0.049828 per opponent dropback."
       }
     ]
   }

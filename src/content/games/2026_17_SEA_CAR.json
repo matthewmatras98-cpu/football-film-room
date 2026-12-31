@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -123,13 +123,13 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.029996,
+          "value": 0.029994,
           "source": "nflverse_pbp",
           "sample": 999,
           "range": "2026 wk1–16"
         },
         "def_epa_l4": {
-          "value": 0.013626,
+          "value": 0.013613,
           "source": "nflverse_pbp",
           "sample": 249,
           "range": "2026 wk13–16"
@@ -256,7 +256,7 @@
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 1.683457,
+          "value": 1.689931,
           "source": "nflverse_pbp",
           "sample": 493,
           "range": "2026 wk1–16"
@@ -405,13 +405,13 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 50,
+        "value": 49,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 5,
+        "value": 3,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"

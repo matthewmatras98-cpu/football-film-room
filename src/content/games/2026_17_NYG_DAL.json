@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -111,7 +111,7 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": 0.119518,
+          "value": 0.119519,
           "source": "nflverse_pbp",
           "sample": 1024,
           "range": "2026 wk1–16"
@@ -149,13 +149,13 @@
       },
       "away": {
         "off_epa_season": {
-          "value": 0.019133,
+          "value": 0.019134,
           "source": "nflverse_pbp",
           "sample": 967,
           "range": "2026 wk1–16"
         },
         "off_epa_l4": {
-          "value": 0.019645,
+          "value": 0.019648,
           "source": "nflverse_pbp",
           "sample": 237,
           "range": "2026 wk13–16"
@@ -203,7 +203,7 @@
       },
       "away": {
         "neutral_ed_pass_rate": {
-          "value": 0.472477,
+          "value": 0.474771,
           "source": "nflverse_pbp",
           "sample": 436,
           "range": "2026 wk1–16"
@@ -225,7 +225,7 @@
           "range": "2026 wk1–16"
         },
         "explosive_rate_allowed": {
-          "value": 0.098477,
+          "value": 0.097462,
           "source": "nflverse_pbp",
           "sample": 985,
           "range": "2026 wk1–16"
@@ -233,13 +233,13 @@
       },
       "away": {
         "explosive_rate_for": {
-          "value": 0.079793,
+          "value": 0.078756,
           "source": "nflverse_pbp",
           "sample": 965,
           "range": "2026 wk1–16"
         },
         "explosive_rate_allowed": {
-          "value": 0.083246,
+          "value": 0.082192,
           "source": "nflverse_pbp",
           "sample": 949,
           "range": "2026 wk1–16"
@@ -250,13 +250,13 @@
       "home": {
         "player": "D.Prescott",
         "epa_per_db": {
-          "value": 0.13487,
+          "value": 0.134872,
           "source": "nflverse_pbp",
           "sample": 568,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 1.135051,
+          "value": 1.169339,
           "source": "nflverse_pbp",
           "sample": 527,
           "range": "2026 wk1–16"
@@ -271,13 +271,13 @@
       "away": {
         "player": "J.McCarthy",
         "epa_per_db": {
-          "value": 0.049021,
+          "value": 0.049023,
           "source": "nflverse_pbp",
           "sample": 295,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": -3.187732,
+          "value": -3.15919,
           "source": "nflverse_pbp",
           "sample": 266,
           "range": "2026 wk1–16"
@@ -293,9 +293,9 @@
     "sacks": {
       "home": {
         "sack_rate_for": {
-          "value": 0.068093,
+          "value": 0.067961,
           "source": "nflverse_pbp",
-          "sample": 514,
+          "sample": 515,
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
@@ -307,15 +307,15 @@
       },
       "away": {
         "sack_rate_for": {
-          "value": 0.056285,
+          "value": 0.05618,
           "source": "nflverse_pbp",
-          "sample": 533,
+          "sample": 534,
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
-          "value": 0.078899,
+          "value": 0.078755,
           "source": "nflverse_pbp",
-          "sample": 545,
+          "sample": 546,
           "range": "2026 wk1–16"
         }
       }
@@ -405,7 +405,7 @@
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 67,
+        "value": 69,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
@@ -417,7 +417,7 @@
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 8,
+        "value": 7,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
@@ -427,15 +427,15 @@
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "NYG is 0.019133 and DAL is 0.119518 over 2026 wk1–16."
+        "body": "NYG is 0.019134 and DAL is 0.119519 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",
-        "body": "NYG is 0.472477 and DAL is 0.502538."
+        "body": "NYG is 0.474771 and DAL is 0.502538."
       },
       {
         "title": "Sack rate for",
-        "body": "NYG defense is 0.056285 and DAL defense is 0.068093 per opponent dropback."
+        "body": "NYG defense is 0.05618 and DAL defense is 0.067961 per opponent dropback."
       }
     ]
   }

@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -123,7 +123,7 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": 0.098222,
+          "value": 0.09821,
           "source": "nflverse_pbp",
           "sample": 997,
           "range": "2026 wk1–16"
@@ -209,7 +209,7 @@
           "range": "2026 wk1–16"
         },
         "pace_sec_per_play": {
-          "value": 39.511811,
+          "value": 39.507874,
           "source": "nflverse_pbp",
           "sample": 254,
           "range": "2026 wk1–16"
@@ -250,15 +250,15 @@
       "home": {
         "player": "C.Ward",
         "epa_per_db": {
-          "value": -0.039283,
+          "value": -0.039287,
           "source": "nflverse_pbp",
           "sample": 525,
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": 1.215015,
+          "value": 1.000789,
           "source": "nflverse_pbp",
-          "sample": 466,
+          "sample": 467,
           "range": "2026 wk1–16"
         },
         "time_to_throw": {
@@ -313,9 +313,9 @@
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
-          "value": 0.065487,
+          "value": 0.065371,
           "source": "nflverse_pbp",
-          "sample": 565,
+          "sample": 566,
           "range": "2026 wk1–16"
         }
       }
@@ -405,7 +405,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 57,
+        "value": 59,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
@@ -417,7 +417,7 @@
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 9,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"

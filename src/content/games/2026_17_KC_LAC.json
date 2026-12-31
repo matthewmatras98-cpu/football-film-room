@@ -97,7 +97,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-29T20:44:52Z",
+  "generated_at": "2026-12-31T18:36:59Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -110,7 +110,7 @@
     "epa": {
       "home": {
         "off_epa_season": {
-          "value": -0.089701,
+          "value": -0.0897,
           "source": "nflverse_pbp",
           "sample": 965,
           "range": "2026 wk1–16"
@@ -140,7 +140,7 @@
           "range": "2026 wk1–16"
         },
         "def_sr_season": {
-          "value": 0.441329,
+          "value": 0.440291,
           "source": "nflverse_pbp",
           "sample": 963,
           "range": "2026 wk1–16"
@@ -160,7 +160,7 @@
           "range": "2026 wk13–16"
         },
         "def_epa_season": {
-          "value": -0.075704,
+          "value": -0.075702,
           "source": "nflverse_pbp",
           "sample": 983,
           "range": "2026 wk1–16"
@@ -255,7 +255,7 @@
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": -2.040682,
+          "value": -1.953816,
           "source": "nflverse_pbp",
           "sample": 387,
           "range": "2026 wk1–16"
@@ -276,7 +276,7 @@
           "range": "2026 wk1–16"
         },
         "cpoe": {
-          "value": -0.027798,
+          "value": 0.007234,
           "source": "nflverse_pbp",
           "sample": 473,
           "range": "2026 wk1–16"
@@ -292,9 +292,9 @@
     "sacks": {
       "home": {
         "sack_rate_for": {
-          "value": 0.060904,
+          "value": 0.060784,
           "source": "nflverse_pbp",
-          "sample": 509,
+          "sample": 510,
           "range": "2026 wk1–16"
         },
         "sack_rate_allowed": {
@@ -411,7 +411,7 @@
     "story_prompts": [
       {
         "title": "Offense EPA per play",
-        "body": "KC is 0.081249 and LAC is -0.089701 over 2026 wk1–16."
+        "body": "KC is 0.081249 and LAC is -0.0897 over 2026 wk1–16."
       },
       {
         "title": "Neutral early-down pass rate",
@@ -419,7 +419,7 @@
       },
       {
         "title": "Sack rate for",
-        "body": "KC defense is 0.061261 and LAC defense is 0.060904 per opponent dropback."
+        "body": "KC defense is 0.061261 and LAC defense is 0.060784 per opponent dropback."
       }
     ]
   }
