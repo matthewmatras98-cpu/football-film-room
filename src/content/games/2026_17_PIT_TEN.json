@@ -97,16 +97,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -399,13 +400,75 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Carnell Tate",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Cordale Flott",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "James Williams",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Kevin Winston Jr.",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Solomon Thomas",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Tommy Townsend",
+          "position": "P",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Truman Jones",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        }
+      ],
+      "away": [
+        {
+          "player": "Jamel Dean",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Mason McCormick",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Mason Rudolph",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Hamstring"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 59,
+        "value": 57,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
@@ -417,7 +480,7 @@
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 6,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"

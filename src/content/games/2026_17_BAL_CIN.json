@@ -8,7 +8,7 @@
   "away": "BAL",
   "venue": "Paycor Stadium",
   "roof": "outdoors",
-  "surface": "fieldturf",
+  "surface": null,
   "home_rest": 5,
   "away_rest": 4,
   "line_open": {
@@ -85,15 +85,14 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
     "nflverse_injuries",
     "ngs_via_nflverse",
-    "odds_api",
-    "nws"
+    "odds_api"
   ],
   "injuries_status": "reported",
   "sections": {
@@ -450,24 +449,24 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 34,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-31T20:00:00-05:00/2026-12-31T21:00:00-05:00"
+        "range": null
       },
       "wind_mph": {
-        "value": 2,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-31T20:00:00-05:00/2026-12-31T21:00:00-05:00"
+        "range": null
       },
       "precip_prob_pct": {
-        "value": 0,
+        "value": null,
         "source": "nws",
         "sample": null,
-        "range": "2026-12-31T20:00:00-05:00/2026-12-31T21:00:00-05:00"
+        "range": null
       },
-      "summary": "Mostly Cloudy"
+      "summary": null
     },
     "story_prompts": [
       {

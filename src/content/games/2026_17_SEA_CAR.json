@@ -97,16 +97,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -399,8 +400,70 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Damien Lewis",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Darren Waller",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jaycee Horn",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Quadricep"
+        },
+        {
+          "player": "Torricelli Simpkins III",
+          "position": "G",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ],
+      "away": [
+        {
+          "player": "DeMarcus Lawrence",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "George Holani",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Irvin Charles",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Ribs"
+        },
+        {
+          "player": "Jalen Milroe",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Oblique"
+        },
+        {
+          "player": "Josh Jobe",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Julian Neal",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -411,7 +474,7 @@
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 3,
+        "value": 5,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
@@ -422,7 +485,7 @@
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
-      "summary": "Mostly Sunny"
+      "summary": "Sunny"
     },
     "story_prompts": [
       {

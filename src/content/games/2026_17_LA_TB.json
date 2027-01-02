@@ -97,16 +97,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -399,19 +400,75 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "A'Shawn Robinson",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Bucky Irving",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Cody Mauch",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Elijah Simmons",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Toe"
+        },
+        {
+          "player": "Graham Barton",
+          "position": "C",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Jacob Parrish",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Concussion"
+        }
+      ],
+      "away": [
+        {
+          "player": "Davante Adams",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Myles Garrett",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Omar Speights",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 69,
+        "value": 70,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 7,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"

@@ -85,16 +85,17 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,25 +388,123 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Charles Woods",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Christian Elliss",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Cory Durden",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Illness"
+        },
+        {
+          "player": "Darius Muasau",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Drake Maye",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Fibula"
+        },
+        {
+          "player": "Eric Gregory",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Erick Hunter",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Namdi Obiazor",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Tommy DeVito",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Chest"
+        },
+        {
+          "player": "TreVeyon Henderson",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Illness"
+        }
+      ],
+      "away": [
+        {
+          "player": "Alex Singleton",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Frank Crum",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Jonathon Cooper",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Nick Gargiulo",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Sai'vion Jones",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Hamstring"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 28,
+        "value": 30,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T20:00:00-05:00/2027-01-03T21:00:00-05:00"
       },
       "wind_mph": {
-        "value": 6,
+        "value": 8,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T20:00:00-05:00/2027-01-03T21:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 1,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T20:00:00-05:00/2027-01-03T21:00:00-05:00"

@@ -85,16 +85,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,7 +388,26 @@
       }
     },
     "injuries": {
-      "home": [],
+      "home": [
+        {
+          "player": "Blake Whiteheart",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Illness"
+        },
+        {
+          "player": "Grant Delpit",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Rib"
+        },
+        {
+          "player": "Tyson Campbell",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Knee"
+        }
+      ],
       "away": []
     },
     "weather": {
@@ -399,7 +419,7 @@
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 7,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"

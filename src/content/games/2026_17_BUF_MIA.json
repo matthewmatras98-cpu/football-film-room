@@ -85,16 +85,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -387,8 +388,70 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Jarrett Kingston",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Michael Taaffe",
+          "position": "S",
+          "status": "Doubtful",
+          "detail": "Elbow"
+        }
+      ],
+      "away": [
+        {
+          "player": "DJ Moore",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dalton Kincaid",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Hip"
+        },
+        {
+          "player": "Dawson Knox",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "DeWayne Carter",
+          "position": "DT",
+          "status": "Questionable",
+          "detail": "Calf"
+        },
+        {
+          "player": "Javon Solomon",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Keleki Latu",
+          "position": "TE",
+          "status": "Out",
+          "detail": "Thumb"
+        },
+        {
+          "player": "Landon Jackson",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Zane Durant",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Neck"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
@@ -399,13 +462,13 @@
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 7,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "precip_prob_pct": {
-        "value": 1,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"

@@ -97,15 +97,16 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -398,8 +399,70 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Daiyan Henley",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Deane Leonard",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Isaiah World",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Tre Harris",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Back"
+        }
+      ],
+      "away": [
+        {
+          "player": "Felix Anudike-Uzomah",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Elbow"
+        },
+        {
+          "player": "Jadon Canady",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "L'Jarius Sneed",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Omarr Norman-Lott",
+          "position": "DT",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "R Mason Thomas",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Xavier Worthy",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        }
+      ]
     },
     "weather": {
       "mode": "indoor",

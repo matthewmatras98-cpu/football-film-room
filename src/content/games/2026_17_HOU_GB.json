@@ -79,7 +79,7 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
@@ -387,7 +387,7 @@
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 43,
+        "value": 44,
         "source": "nws",
         "sample": null,
         "range": "2027-01-04T19:00:00-06:00/2027-01-04T20:00:00-06:00"
@@ -399,12 +399,12 @@
         "range": "2027-01-04T19:00:00-06:00/2027-01-04T20:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 47,
+        "value": 2,
         "source": "nws",
         "sample": null,
         "range": "2027-01-04T19:00:00-06:00/2027-01-04T20:00:00-06:00"
       },
-      "summary": "Chance Light Rain"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {

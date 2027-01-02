@@ -79,16 +79,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -381,30 +382,140 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Buddy Johnson",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Coby Bryant",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Darnell Wright",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Kyle Monangai",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Kyler Gordon",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Sam Roush",
+          "position": "TE",
+          "status": "Out",
+          "detail": "kidney"
+        },
+        {
+          "player": "Zavier Scott",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Thumb"
+        }
+      ],
+      "away": [
+        {
+          "player": "Brian Branch",
+          "position": "S",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Chris Hubbard",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "DJ Wonnum",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Back"
+        },
+        {
+          "player": "Giovanni Manu",
+          "position": "T",
+          "status": "Out",
+          "detail": "Achilles"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Kelvin Beachum",
+          "position": "T",
+          "status": "Out",
+          "detail": "Triceps"
+        },
+        {
+          "player": "Kerby Joseph",
+          "position": "S",
+          "status": "Out",
+          "detail": "Not injury related - personal matter"
+        },
+        {
+          "player": "Larry Borom",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Malcolm Rodriguez",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Sione Vaki",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Ribs"
+        },
+        {
+          "player": "Thomas Harper",
+          "position": "S",
+          "status": "Out",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 45,
+        "value": 44,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T15:00:00-06:00/2027-01-03T16:00:00-06:00"
       },
       "wind_mph": {
-        "value": 15,
+        "value": 20,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T15:00:00-06:00/2027-01-03T16:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 6,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T15:00:00-06:00/2027-01-03T16:00:00-06:00"
       },
-      "summary": "Partly Sunny"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {

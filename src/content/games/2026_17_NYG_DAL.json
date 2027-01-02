@@ -97,16 +97,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -399,13 +400,81 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Ameer Speed",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "CeeDee Lamb",
+          "position": "WR",
+          "status": "Doubtful",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Otito Ogbonnia",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Tyler Guyton",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Dawuane Smoot",
+          "position": "DE",
+          "status": "Doubtful",
+          "detail": "Hip"
+        },
+        {
+          "player": "Deonte Banks",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Elijah Campbell",
+          "position": "S",
+          "status": "Doubtful",
+          "detail": "Calf"
+        },
+        {
+          "player": "Francis Mauigoa",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Greg Newsome II",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "J.J. McCarthy",
+          "position": "QB",
+          "status": "Out",
+          "detail": "Thumb"
+        },
+        {
+          "player": "Korie Black",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Calf"
+        }
+      ]
     },
     "weather": {
       "mode": "retractable",
       "temp_f": {
-        "value": 69,
+        "value": 68,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
@@ -417,12 +486,12 @@
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
       },
       "precip_prob_pct": {
-        "value": 7,
+        "value": 8,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T12:00:00-06:00/2027-01-03T13:00:00-06:00"
       },
-      "summary": "Mostly Sunny"
+      "summary": "Mostly Cloudy"
     },
     "story_prompts": [
       {

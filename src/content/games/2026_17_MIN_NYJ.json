@@ -97,16 +97,17 @@
       "n_books": 4
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -399,19 +400,81 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Dylan Parham",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Geno Smith",
+          "position": "QB",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Tyler Baron",
+          "position": "DE",
+          "status": "Questionable",
+          "detail": "Knee"
+        }
+      ],
+      "away": [
+        {
+          "player": "Bo Richter",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Foot"
+        },
+        {
+          "player": "Christian Darrisaw",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Joe Huber",
+          "position": "G",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Josh Oliver",
+          "position": "TE",
+          "status": "Questionable",
+          "detail": "Biceps"
+        },
+        {
+          "player": "Kyle Van Noy",
+          "position": "LB",
+          "status": "Out",
+          "detail": "Hamstring"
+        },
+        {
+          "player": "Ryan Van Demark",
+          "position": "T",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "Zemaiah Vaughn",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 39,
+        "value": 38,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"
       },
       "wind_mph": {
-        "value": 10,
+        "value": 14,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-05:00/2027-01-03T14:00:00-05:00"

@@ -97,16 +97,17 @@
       "n_books": 6
     }
   ],
-  "generated_at": "2026-12-31T18:36:59Z",
+  "generated_at": "2027-01-02T17:21:18Z",
   "data_through_week": 16,
   "sources": [
     "nflverse_pbp",
     "nflverse_schedules",
+    "nflverse_injuries",
     "ngs_via_nflverse",
     "odds_api",
     "nws"
   ],
-  "injuries_status": "pending",
+  "injuries_status": "reported",
   "sections": {
     "epa": {
       "home": {
@@ -399,30 +400,140 @@
       }
     },
     "injuries": {
-      "home": [],
-      "away": []
+      "home": [
+        {
+          "player": "Christian McCaffrey",
+          "position": "RB",
+          "status": "Out",
+          "detail": "kidney"
+        },
+        {
+          "player": "De'Zhaun Stribling",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Deebo Samuel Sr.",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Dominick Puni",
+          "position": "G",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Dre Greenlaw",
+          "position": "LB",
+          "status": "Questionable",
+          "detail": "Neck"
+        },
+        {
+          "player": "Isaac Guerendo",
+          "position": "RB",
+          "status": "Questionable",
+          "detail": "Pectoral"
+        },
+        {
+          "player": "Ji'Ayir Brown",
+          "position": "S",
+          "status": "Questionable",
+          "detail": "Groin"
+        },
+        {
+          "player": "Mike Evans",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Achilles"
+        },
+        {
+          "player": "Mykel Williams",
+          "position": "DE",
+          "status": "Out",
+          "detail": "Concussion"
+        },
+        {
+          "player": "Upton Stout",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Shoulder"
+        }
+      ],
+      "away": [
+        {
+          "player": "Darius Cooper",
+          "position": "WR",
+          "status": "Questionable",
+          "detail": "Knee"
+        },
+        {
+          "player": "DeVonta Smith",
+          "position": "WR",
+          "status": "Out",
+          "detail": "Calf"
+        },
+        {
+          "player": "Jalen Carter",
+          "position": "DT",
+          "status": "Doubtful",
+          "detail": "Hand"
+        },
+        {
+          "player": "Jonathan Jones",
+          "position": "CB",
+          "status": "Questionable",
+          "detail": "Ankle"
+        },
+        {
+          "player": "Jordan Mailata",
+          "position": "T",
+          "status": "Out",
+          "detail": "Knee"
+        },
+        {
+          "player": "Kenny Moore II",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Foot"
+        },
+        {
+          "player": "Quinyon Mitchell",
+          "position": "CB",
+          "status": "Out",
+          "detail": "Shoulder"
+        },
+        {
+          "player": "Will Shipley",
+          "position": "RB",
+          "status": "Out",
+          "detail": "Abdomen"
+        }
+      ]
     },
     "weather": {
       "mode": "outdoor",
       "temp_f": {
-        "value": 56,
+        "value": 57,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-08:00/2027-01-03T14:00:00-08:00"
       },
       "wind_mph": {
-        "value": 12,
+        "value": 6,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-08:00/2027-01-03T14:00:00-08:00"
       },
       "precip_prob_pct": {
-        "value": 92,
+        "value": 0,
         "source": "nws",
         "sample": null,
         "range": "2027-01-03T13:00:00-08:00/2027-01-03T14:00:00-08:00"
       },
-      "summary": "Light Rain"
+      "summary": "Cloudy"
     },
     "story_prompts": [
       {
